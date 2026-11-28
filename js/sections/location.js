@@ -1,6 +1,7 @@
 import { h, put, secTitle, isBlank } from '../ui/dom.js';
 import { copyWithToast } from '../ui/clipboard.js';
 import { openAppOrFallback } from '../ui/app-link.js';
+import { onLongPress } from '../ui/long-press.js';
 import { naverRoute, kakaoRoute, tmapRoute, googleCalendarUrl, externalIfKakao } from '../lib/links.js';
 
 const SOON = '자세한 안내는 곧 올려드릴게요.';
@@ -17,6 +18,15 @@ function mapButtons(cfg, ctx) {
       type: 'button', class: 'btn map-btn',
       onclick: () => openAppOrFallback(tmap.app, ctx.env.ios ? tmap.ios : tmap.android)
     }, icon('is-tmap'), '티맵'));
+}
+
+/** 주소: 꾹 누르면(0.5초) 복사 */
+function addressPress(address, ctx) {
+  const el = h('span', { class: 'addr-press', role: 'button', tabindex: '0', 'aria-label': `${address}, 꾹 누르면 주소가 복사돼요` },
+    h('span', { class: 'addr-press__text' }, address),
+    h('span', { class: 'addr-press__hint', 'aria-hidden': 'true' }));
+  onLongPress(el, () => copyWithToast(ctx, address, '주소가 복사되었어요'));
+  return el;
 }
 
 function infoBlock(icon, title, text) {
@@ -42,8 +52,7 @@ export function render(root, cfg, ctx) {
       h('p', { class: 'venue__name' }, place),
       isBlank(v.address)
         ? h('p', { class: 'venue__addr muted' }, '주소는 곧 올려드릴게요')
-        : h('p', { class: 'venue__addr' }, v.address,
-          h('button', { type: 'button', class: 'btn btn--sm venue__copy', onclick: () => copyWithToast(ctx, v.address, '주소가 복사되었어요') }, '복사')),
+        : h('p', { class: 'venue__addr' }, addressPress(v.address, ctx)),
       isBlank(v.tel) ? null : h('a', { class: 'venue__tel', href: `tel:${v.tel.replace(/[^0-9+]/g, '')}` }, `☎ ${v.tel}`),
       Array.isArray(v.floors) && v.floors.length
         ? h('dl', { class: 'venue__floors' }, v.floors.map(([floor, desc]) => [h('dt', null, floor), h('dd', null, desc)]))

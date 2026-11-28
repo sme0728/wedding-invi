@@ -347,3 +347,18 @@ select.input { appearance: none; -webkit-appearance: none; background-image: lin
 .venue__floors { display: inline-grid; grid-template-columns: auto auto; gap: 4px 14px; margin: 14px 0 0; padding: 12px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); font-size: 14px; text-align: left; }
 .venue__floors dt { font-weight: 700; color: var(--accent); }
 .venue__floors dd { margin: 0; }
+
+/* 주소 꾹 눌러 복사 */
+.addr-press {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 12px; border-radius: 10px; cursor: pointer;
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  transition: background-color .5s ease, transform .15s ease;
+}
+.addr-press__text { text-decoration: underline dotted; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+.addr-press__hint { font-size: 11px; color: var(--text-muted); }
+.addr-press__hint::before { content: '꾹 누르면 복사돼요'; }
+.addr-press.is-pressing { background: var(--bg-alt); transform: scale(.98); }
+.addr-press.is-armed { background: var(--accent); color: var(--accent-contrast); transition-duration: .15s; }
+.addr-press.is-armed .addr-press__text { text-decoration-color: currentColor; }
+.addr-press.is-armed .addr-press__hint { color: inherit; }
+.addr-press.is-armed .addr-press__hint::before { content: '손을 떼면 복사돼요'; }

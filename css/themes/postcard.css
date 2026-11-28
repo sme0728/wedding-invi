@@ -49,3 +49,4 @@ body { background: #D3C8B3; }
 .venue__addr { justify-content: flex-start; }
 .tabs { justify-content: flex-start; }
 .map-note, .upload__note, .daejeon__foot, .gb-form__count { text-align: left; }
+.addr-press { align-items: flex-start; }

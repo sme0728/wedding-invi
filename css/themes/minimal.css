@@ -54,3 +54,4 @@ body { background: var(--bg-alt); letter-spacing: -0.01em; }
 .matching__deadline { color: var(--point); }
 .gallery__item { border-radius: 0; }
 .share { text-align: left; }
+.addr-press { align-items: flex-start; }
