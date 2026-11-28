@@ -53,7 +53,7 @@ window.WEDDING = {
   story: {
     title: '기다리고 있었어',
     beforeLabel: '2017',
-    afterLabel: '2026',
+    afterLabel: '2027',
     before: `2017년, 처음 만나게 된 우리는
 칠판 하나에 "기다리고 있었어"라고 적었습니다.
 그때는 몰랐습니다.
