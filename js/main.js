@@ -12,6 +12,7 @@ import * as story from './sections/story.js';
 import * as gallery from './sections/gallery.js';
 import * as accounts from './sections/accounts.js';
 import * as location_ from './sections/location.js';
+import * as rsvp from './sections/rsvp.js';
 import * as daejeon from './sections/daejeon.js';
 import * as matching from './sections/matching.js';
 import * as nav from './sections/nav.js';
@@ -42,6 +43,7 @@ const SECTIONS = [
   ['gallery', gallery],
   ['accounts', accounts],
   ['location', location_],
+  ['location', rsvp],
   ['daejeon', daejeon],
   ['matching', matching]
 ];
