@@ -27,10 +27,10 @@ window.WEDDING = {
   venue: {
     name: '메리비아포레',
     hall: '',
-    address: '',
+    address: '대전광역시 서구 둔산중로134번길 13',
     tel: '',
-    lat: null,
-    lng: null,
+    lat: 36.359012,
+    lng: 127.387672,
     parking: '',
     mapImage: ''
   },
