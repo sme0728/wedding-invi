@@ -1,0 +1,106 @@
+/*
+ * ─────────────────────────────────────────────────────────────
+ *  모바일 청첩장 설정 파일
+ *  청첩장 내용은 거의 모두 이 파일에서 고칩니다.
+ *  (예외: 카톡 썸네일 주소는 index.html <head> — docs/SETUP.md 3단계)
+ *  값이 비어 있는('' 또는 null) 항목은 화면에 "준비 중"으로 보이거나 숨겨집니다.
+ * ─────────────────────────────────────────────────────────────
+ */
+window.WEDDING = {
+  // 디자인 테마: 'forest'(포레스트 필름) | 'chalk'(칠판 편지) | 'minimal'(미니멀 갤러리) | 'pastel'(부케 파스텔)
+  theme: 'forest',
+  // 테마 미리보기 버튼 표시. 최종 테마를 고른 뒤 false로 바꿔 주세요.
+  showThemeSwitcher: true,
+
+  // GitHub Pages 주소 (끝에 / 포함). 예: 'https://아이디.github.io/wedding/'
+  siteUrl: '',
+
+  // 신랑·신부. father/mother를 채우면 "OOO·OOO의 장남 완범" 줄이 표시됩니다.
+  groom: { name: '송완범', firstName: '완범', father: '', mother: '', order: '장남' },
+  bride: { name: '김성은', firstName: '성은', father: '', mother: '', order: '장녀' },
+
+  // 예식 일시 (한국 시간)
+  date: { year: 2027, month: 5, day: 29, hour: 12, minute: 30 },
+
+  // 예식 장소. lat/lng(위도/경도)를 넣으면 지도 앱 길찾기가 정확해집니다.
+  // mapImage: 지도 캡처 이미지 경로 (예: 'images/map.jpg')
+  venue: {
+    name: '메리비아포레',
+    hall: '',
+    address: '',
+    tel: '',
+    lat: null,
+    lng: null,
+    parking: '',
+    mapImage: ''
+  },
+
+  // 초대 문구 (줄바꿈 그대로 표시됩니다)
+  greeting: `서로의 이름을 처음 부르던 날부터
+같은 곳을 바라보며 걸어온 시간,
+이제 평생을 함께 걸어가려 합니다.
+
+저희 두 사람의 새로운 시작을
+가까이에서 축복해 주시면
+더없는 기쁨으로 간직하겠습니다.`,
+
+  // 우리 이야기 (2017 → 2027 칠판 사진 아래 글)
+  story: {
+    title: '기다리고 있었어',
+    before: `2017년, 처음 만나게 된 우리는
+칠판 하나에 "기다리고 있었어"라고 적었습니다.
+그때는 몰랐습니다.
+이 한 문장이 우리의 이야기가 될 줄은.`,
+    after: `3000일이 넘는 시간을 함께 웃고 함께 걸어
+같은 문장을 다시 적었습니다.
+이번에는 서로에게 하는 약속으로.
+"기다리고 있었어"`
+  },
+
+  // 갤러리 사진은 originals/gallery/ 에 넣고 `npm run images`를 실행하면 자동으로 반영됩니다.
+
+  // 마음 전하실 곳. kakaopay: 카카오페이 송금 링크(선택)
+  accounts: {
+    groom: [
+      { role: '신랑', name: '송완범', bank: '', number: '', kakaopay: '' }
+    ],
+    bride: [
+      { role: '신부', name: '김성은', bank: '', number: '', kakaopay: '' }
+    ]
+  },
+
+  // 교통 안내 (줄바꿈 그대로 표시). 비어 있으면 "곧 올려드릴게요"로 표시됩니다.
+  transport: {
+    train: `대전역(KTX·SRT) 하차
+→ 대전 도시철도 1호선 (반석 방면)
+→ 정부청사역 하차
+→ 도보 약 10분`,
+    bus: `대전청사(둔산) 시외버스 정류소 하차
+→ 도보 약 10분`,
+    booking: '',
+    seoulBus: '',
+    shuttle: ''
+  },
+
+  // 참석 여부 응답 마감일 (이 날 밤 11시 59분까지)
+  rsvp: { deadline: '2027-05-15' },
+
+  // 대전 즐기기. 각 항목: { name, desc, distance, hours, closed, lat, lng }
+  daejeon: {
+    sungsimdang: [],
+    food: [],
+    tour: []
+  },
+
+  // 결혼식에서 새로운 인연 찾기 — 구글 폼 주소와 신청 마감일
+  matching: { formUrl: '', deadline: '2027-05-08' },
+
+  // 하객 사진 올리기: 열리는 시각, 닫히는 날짜('' = 닫지 않음)
+  upload: { openAt: '2027-05-29T00:00:00+09:00', closeAt: '' },
+
+  // 구글 Apps Script 웹앱 주소 (docs/SETUP.md 4단계)
+  appsScriptUrl: '',
+
+  // 카카오 JavaScript 키 (선택). 비어 있으면 "링크 복사" 버튼만 표시됩니다.
+  kakaoJsKey: ''
+};
