@@ -203,11 +203,13 @@ a { color: inherit; }
 
 /* 테마 미리보기 버튼 */
 .theme-switcher {
-  position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 80;
-  display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: 12px;
-  background: rgba(20, 20, 20, .7); box-shadow: 0 4px 16px rgba(0,0,0,.2);
+  position: fixed; left: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 80;
+  display: flex; flex-direction: column-reverse; gap: 2px; padding: 4px; border-radius: 12px;
+  background: rgba(20, 20, 20, .72); box-shadow: 0 4px 16px rgba(0,0,0,.2);
 }
-.theme-switcher button { border: 0; border-radius: 8px; padding: 5px 7px; background: transparent; color: #fff; font-size: 11px; cursor: pointer; }
+.theme-switcher button { border: 0; border-radius: 8px; padding: 5px 9px; background: transparent; color: #fff; font-size: 12px; cursor: pointer; text-align: left; }
+.theme-switcher button:not(.theme-switcher__toggle) { display: none; }
+.theme-switcher.is-open button { display: block; }
 .theme-switcher button[aria-pressed="true"] { background: #fff; color: #111; font-weight: 700; }
 
 /* 나타나기 효과 */
@@ -217,3 +219,19 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .cover__scroll span { animation: none; }
 }
+
+/* 마음 전하실 곳 */
+.accounts__note { margin: 0 0 24px; font-size: 13px; white-space: pre-line; }
+.acct-group { margin-top: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); text-align: left; overflow: hidden; }
+.acct-group__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; cursor: pointer; list-style: none; font-weight: 600; font-size: 14px; }
+.acct-group__head::-webkit-details-marker { display: none; }
+.acct-group__icon { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s ease; }
+.acct-group[open] .acct-group__icon { transform: rotate(-135deg); }
+.acct-group__list { margin: 0; padding: 0 18px 8px; list-style: none; }
+.acct { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.acct__who { grid-column: 1; font-size: 13px; }
+.acct__role { color: var(--text-muted); margin-right: 6px; }
+.acct__name { font-weight: 600; }
+.acct__num { grid-column: 1; font-size: 14px; letter-spacing: .01em; }
+.acct__btns { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 6px; align-self: center; }
+.btn--kakaopay { background: #ffe812; border-color: #ffe812; color: #191600; }

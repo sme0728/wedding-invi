@@ -8,6 +8,7 @@ import { observeReveal } from './ui/reveal.js';
 import * as cover from './sections/cover.js';
 import * as greeting from './sections/greeting.js';
 import * as story from './sections/story.js';
+import * as accounts from './sections/accounts.js';
 import * as nav from './sections/nav.js';
 
 const cfg = window.WEDDING;
@@ -34,7 +35,8 @@ if (params.has('debug')) window.__ctx = ctx;
 const SECTIONS = [
   ['cover', cover],
   ['greeting', greeting],
-  ['story', story]
+  ['story', story],
+  ['accounts', accounts]
 ];
 
 for (const [id, mod] of SECTIONS) {

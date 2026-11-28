@@ -20,6 +20,16 @@ function resolveTheme(search, configTheme) {
     var bar = document.createElement('div');
     bar.className = 'theme-switcher';
     bar.setAttribute('aria-label', '테마 미리보기');
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'theme-switcher__toggle';
+    toggle.textContent = '🎨 ' + THEME_NAMES[theme];
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', function () {
+      var open = bar.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    bar.appendChild(toggle);
     THEMES.forEach(function (t) {
       var b = document.createElement('button');
       b.type = 'button';
