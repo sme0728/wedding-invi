@@ -1,4 +1,4 @@
-import { h, secTitle } from '../ui/dom.js';
+import { h, put, secTitle } from '../ui/dom.js';
 import { daysUntil, ddayLabel, formatKoreanDate } from '../lib/date.js';
 
 function parentsLine(p) {
@@ -42,7 +42,7 @@ function dday(cfg, ctx) {
 }
 
 export function render(root, cfg, ctx) {
-  root.append(
+  put(root,
     secTitle('INVITATION', '초대합니다'),
     h('p', { class: 'greeting__text', 'data-reveal': '' }, cfg.greeting),
     h('div', { class: 'parents', 'data-reveal': '' }, parentsLine(cfg.groom), parentsLine(cfg.bride)),

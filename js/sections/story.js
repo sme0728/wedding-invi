@@ -1,4 +1,4 @@
-import { h, secTitle } from '../ui/dom.js';
+import { h, put, secTitle } from '../ui/dom.js';
 
 function chapter(year, src, alt, text, mod) {
   return h('figure', { class: `story__chapter story__chapter--${mod}`, 'data-reveal': '' },
@@ -9,7 +9,7 @@ function chapter(year, src, alt, text, mod) {
 
 export function render(root, cfg) {
   const s = cfg.story;
-  root.append(
+  put(root,
     secTitle('OUR STORY', `“${s.title}”`),
     chapter(s.beforeLabel, 'images/story-before.jpg', `${s.beforeLabel}년의 두 사람`, s.before, 'before'),
     h('div', { class: 'story__bridge', 'aria-hidden': 'true' }, h('span')),

@@ -242,3 +242,23 @@ a { color: inherit; }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 .gallery__item:active img { transform: scale(1.04); }
 .gallery__more { margin-top: 20px; }
+
+/* 오시는 길 */
+.venue__name { margin: 0; font-family: var(--font-title); font-size: 19px; font-weight: 700; }
+.venue__addr { margin: 6px 0 0; font-size: 14px; display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.venue__tel { display: inline-block; margin-top: 6px; font-size: 14px; color: var(--text-muted); text-decoration: none; }
+.venue__map { margin: 20px calc(-1 * var(--gutter)) 0; }
+.venue__map img { width: 100%; }
+.map-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 20px; }
+.map-btn { padding: 8px 4px; font-size: 13px; border-radius: 10px; }
+.map-btn__icon { width: 16px; height: 16px; border-radius: 4px; flex: 0 0 auto; }
+.map-btn__icon.is-naver { background: #03c75a; }
+.map-btn__icon.is-kakao { background: #fee500; }
+.map-btn__icon.is-tmap { background: linear-gradient(135deg, #e0006a, #3b4bff); }
+.map-note { margin: 8px 0 0; font-size: 12px; }
+.ways { margin-top: 36px; text-align: left; }
+.way { padding: 18px 0; border-top: 1px solid var(--line); }
+.way:last-child { border-bottom: 1px solid var(--line); }
+.way__title { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.way__text { margin: 0; font-size: 14px; white-space: pre-line; }
+.loc-actions { margin-top: 32px; display: grid; gap: 10px; }

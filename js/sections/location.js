@@ -1,0 +1,62 @@
+import { h, put, secTitle, isBlank } from '../ui/dom.js';
+import { copyWithToast } from '../ui/clipboard.js';
+import { openAppOrFallback } from '../ui/app-link.js';
+import { naverRoute, kakaoRoute, tmapRoute, googleCalendarUrl, kakaoOpenExternal } from '../lib/links.js';
+
+const SOON = '자세한 안내는 곧 올려드릴게요.';
+
+function mapButtons(cfg, ctx) {
+  const v = cfg.venue;
+  const naver = naverRoute(v, cfg.siteUrl || location.origin);
+  const tmap = tmapRoute(v);
+  const icon = (cls) => h('span', { class: `map-btn__icon ${cls}`, 'aria-hidden': 'true' });
+  return h('div', { class: 'map-btns', 'data-reveal': '' },
+    h('button', { type: 'button', class: 'btn map-btn', onclick: () => openAppOrFallback(naver.app, naver.web) }, icon('is-naver'), '네이버지도'),
+    h('a', { class: 'btn map-btn', href: kakaoRoute(v), target: '_blank', rel: 'noopener' }, icon('is-kakao'), '카카오맵'),
+    h('button', {
+      type: 'button', class: 'btn map-btn',
+      onclick: () => openAppOrFallback(tmap.app, ctx.env.ios ? tmap.ios : tmap.android)
+    }, icon('is-tmap'), '티맵'));
+}
+
+function infoBlock(icon, title, text) {
+  return h('div', { class: 'way', 'data-reveal': '' },
+    h('h3', { class: 'way__title' }, h('span', { 'aria-hidden': 'true' }, icon), ` ${title}`),
+    h('p', { class: `way__text${isBlank(text) ? ' muted' : ''}` }, isBlank(text) ? SOON : text));
+}
+
+function calendarButtons(cfg, ctx) {
+  const icsAbs = new URL('assets/wedding.ics', location.href).href;
+  const icsHref = ctx.env.kakao ? kakaoOpenExternal(icsAbs) : 'assets/wedding.ics';
+  return h('div', { class: 'btn-row cal-btns', 'data-reveal': '' },
+    h('a', { class: 'btn', href: googleCalendarUrl(cfg), target: '_blank', rel: 'noopener' }, '구글 캘린더에 추가'),
+    h('a', { class: 'btn', href: icsHref, download: ctx.env.kakao ? null : 'wedding.ics' }, '다른 캘린더에 추가'));
+}
+
+export function render(root, cfg, ctx) {
+  const v = cfg.venue;
+  const place = [v.name, v.hall].filter(Boolean).join(' ');
+  put(root,
+    secTitle('LOCATION', '오시는 길'),
+    h('div', { class: 'venue', 'data-reveal': '' },
+      h('p', { class: 'venue__name' }, place),
+      isBlank(v.address)
+        ? h('p', { class: 'venue__addr muted' }, '주소는 곧 올려드릴게요')
+        : h('p', { class: 'venue__addr' }, v.address,
+          h('button', { type: 'button', class: 'btn btn--sm venue__copy', onclick: () => copyWithToast(ctx, v.address, '주소가 복사되었어요') }, '복사')),
+      isBlank(v.tel) ? null : h('a', { class: 'venue__tel', href: `tel:${v.tel.replace(/[^0-9+]/g, '')}` }, `☎ ${v.tel}`)),
+    isBlank(v.mapImage) ? null : h('div', { class: 'venue__map', 'data-reveal': '' },
+      h('img', { src: v.mapImage, alt: `${place} 위치 지도`, loading: 'lazy' })),
+    mapButtons(cfg, ctx),
+    h('p', { class: 'map-note muted' }, '버튼을 누르면 식장이 도착지로 설정돼요'),
+    h('div', { class: 'ways' },
+      infoBlock('🚄', '기차 (KTX · SRT)', cfg.transport.train),
+      infoBlock('🚌', '시외버스', cfg.transport.bus),
+      infoBlock('⏰', '미리 예매해 주세요', cfg.transport.booking),
+      infoBlock('🚍', '서울 대절버스', cfg.transport.seoulBus),
+      infoBlock('🚐', '대전역 셔틀', cfg.transport.shuttle),
+      isBlank(v.parking) ? null : infoBlock('🅿️', '주차 안내', v.parking)),
+    h('div', { class: 'loc-actions', 'data-reveal': '' },
+      h('button', { type: 'button', id: 'rsvp-open', class: 'btn btn--primary btn--block' }, '참석 여부 전하기'),
+      calendarButtons(cfg, ctx)));
+}

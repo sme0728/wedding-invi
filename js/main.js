@@ -10,6 +10,7 @@ import * as greeting from './sections/greeting.js';
 import * as story from './sections/story.js';
 import * as gallery from './sections/gallery.js';
 import * as accounts from './sections/accounts.js';
+import * as location_ from './sections/location.js';
 import * as nav from './sections/nav.js';
 
 const cfg = window.WEDDING;
@@ -38,7 +39,8 @@ const SECTIONS = [
   ['greeting', greeting],
   ['story', story],
   ['gallery', gallery],
-  ['accounts', accounts]
+  ['accounts', accounts],
+  ['location', location_]
 ];
 
 for (const [id, mod] of SECTIONS) {

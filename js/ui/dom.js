@@ -31,3 +31,9 @@ export function secTitle(eyebrow, title) {
 }
 
 export const isBlank = (v) => v == null || String(v).trim() === '';
+
+/** null/false를 건너뛰는 append (Element.append(null)은 "null" 글자를 붙입니다). */
+export function put(root, ...children) {
+  append(root, children);
+  return root;
+}
