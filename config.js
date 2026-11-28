@@ -38,13 +38,13 @@ window.WEDDING = {
     lat: 36.359012,
     lng: 127.387672,
     parking: '',
-    // 약도 이미지 (누르면 크게 보기)
-    mapImage: 'images/map_direction_final.jpg',
-    // 약도 아래 경로 설명: name 을 누르면 url(네이버지도)이 열려요. color 는 약도 선 색과 맞춰 주세요
+    // 약도 이미지 (누르면 크게 보기). 경로·이름표 수정: tools/route-map.json → npm run map
+    mapImage: 'images/route-map.jpg',
+    // 약도 아래 경로 설명: name 을 누르면 url(네이버지도)이 열려요. color 는 약도 선 색(tools/route-map.json)과 맞춰 주세요
     mapLegend: [
-      { kind: '지하철', name: '대전 1호선 정부청사역 4번 출구', url: 'https://naver.me/5wrJxIBA', note: '도보 약 10분', color: '#43B045' },
-      { kind: '시외버스', name: '정부대전청사 시외버스정류장(하차)', url: 'https://naver.me/FAA0Dlb6', note: '도보 약 10분', color: '#0707CB' },
-      { kind: '고속버스', name: '대전청사 고속버스 둔산정류소', url: 'https://naver.me/58q2Yf2e', note: '도보 약 10분', color: '#900AE5' }
+      { kind: '지하철', name: '대전 1호선 정부청사역 4번 출구', url: 'https://naver.me/5wrJxIBA', note: '도보 약 10분', color: '#14935A' },
+      { kind: '시외버스', name: '정부대전청사 시외버스정류장(하차)', url: 'https://naver.me/FAA0Dlb6', note: '도보 약 10분', color: '#2463EB' },
+      { kind: '고속버스', name: '대전청사 고속버스 둔산정류소', url: 'https://naver.me/58q2Yf2e', note: '도보 약 10분', color: '#8B3FD9' }
     ]
   },
 

@@ -37,7 +37,7 @@
 
 **위도/경도 찾기:** 구글 지도에서 식장을 길게 누르면 `36.xxxx, 127.xxxx`가 나와요. 앞 숫자가 `lat`, 뒤 숫자가 `lng`입니다. 이걸 넣으면 지도 앱 길찾기가 정확해지고, 대전 즐기기에 "식장에서 ○km"가 표시돼요.
 
-**약도:** `images/` 폴더에 약도 이미지를 넣고 `config.js`의 `venue.mapImage`에 파일 경로를 적어요. 약도 아래 경로 설명(문구·도보 시간·선 색)은 `venue.mapLegend`에서 고쳐요.
+**약도:** 네이버지도 캡처(`images/map.jpg`) 위에 경로를 그려 `images/route-map.jpg`를 만들어요. 경로 좌표·선 색·이름표 문구는 `tools/route-map.json`에서 고치고 `npm run map`을 실행하세요 (좌표는 map.jpg 픽셀 기준). 약도 아래 경로 설명·도보 시간·네이버지도 링크는 `config.js`의 `venue.mapLegend`에서 고쳐요. 선 색을 바꿨다면 두 곳을 똑같이 맞춰 주세요.
 
 **캘린더 파일:** 날짜·장소를 바꿨다면 `npm run ics`를 실행해 `assets/wedding.ics`를 다시 만드세요.
 
