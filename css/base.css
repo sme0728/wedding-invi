@@ -262,3 +262,35 @@ a { color: inherit; }
 .way__title { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
 .way__text { margin: 0; font-size: 14px; white-space: pre-line; }
 .loc-actions { margin-top: 32px; display: grid; gap: 10px; }
+
+/* 대전 즐기기 */
+.daejeon__note { margin: -16px 0 20px; font-size: 13px; }
+.tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+.tabs__btn { flex: 1 1 0; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; cursor: pointer; }
+.tabs__btn[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); font-weight: 700; }
+.spots {
+  display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; scroll-padding: 0 var(--gutter); scrollbar-width: none;
+}
+.spots::-webkit-scrollbar { display: none; }
+.spot {
+  flex: 0 0 78%; scroll-snap-align: start; display: flex; flex-direction: column;
+  padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); text-align: left;
+}
+.spot__name { margin: 0; font-size: 16px; font-weight: 700; }
+.spot__desc { margin: 6px 0 10px; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.spot__meta { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 14px; font-size: 12px; }
+.spot__meta dt { color: var(--text-muted); }
+.spot__meta dd { margin: 0; }
+.spot__map { margin-top: auto; align-self: flex-start; }
+.daejeon__foot { margin: 8px 0 0; font-size: 11px; }
+
+/* 인연 찾기 */
+.matching__intro { margin: 0 0 28px; font-size: 14px; white-space: pre-line; }
+.steps { margin: 0 0 20px; padding: 0; list-style: none; text-align: left; display: grid; gap: 10px; }
+.step { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.step__icon { flex: 0 0 auto; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--bg-alt); font-size: 20px; }
+.step__title { margin: 0; font-weight: 700; font-size: 14px; }
+.step__desc { margin: 2px 0 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.matching__note { margin: 0 0 6px; font-size: 13px; white-space: pre-line; }
+.matching__deadline { margin: 0 0 16px; font-weight: 700; font-size: 14px; color: var(--accent); }

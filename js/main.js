@@ -11,6 +11,8 @@ import * as story from './sections/story.js';
 import * as gallery from './sections/gallery.js';
 import * as accounts from './sections/accounts.js';
 import * as location_ from './sections/location.js';
+import * as daejeon from './sections/daejeon.js';
+import * as matching from './sections/matching.js';
 import * as nav from './sections/nav.js';
 
 const cfg = window.WEDDING;
@@ -40,7 +42,9 @@ const SECTIONS = [
   ['story', story],
   ['gallery', gallery],
   ['accounts', accounts],
-  ['location', location_]
+  ['location', location_],
+  ['daejeon', daejeon],
+  ['matching', matching]
 ];
 
 for (const [id, mod] of SECTIONS) {
