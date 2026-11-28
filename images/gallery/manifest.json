@@ -8,12 +8,120 @@
   {
     "full": "images/gallery/02.jpg",
     "thumb": "images/gallery/thumb/02.jpg",
-    "w": 1600,
-    "h": 1068
+    "w": 1067,
+    "h": 1600
   },
   {
     "full": "images/gallery/03.jpg",
     "thumb": "images/gallery/thumb/03.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/04.jpg",
+    "thumb": "images/gallery/thumb/04.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/05.jpg",
+    "thumb": "images/gallery/thumb/05.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/06.jpg",
+    "thumb": "images/gallery/thumb/06.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/07.jpg",
+    "thumb": "images/gallery/thumb/07.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/08.jpg",
+    "thumb": "images/gallery/thumb/08.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/09.jpg",
+    "thumb": "images/gallery/thumb/09.jpg",
+    "w": 1600,
+    "h": 1067
+  },
+  {
+    "full": "images/gallery/10.jpg",
+    "thumb": "images/gallery/thumb/10.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/11.jpg",
+    "thumb": "images/gallery/thumb/11.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/12.jpg",
+    "thumb": "images/gallery/thumb/12.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/13.jpg",
+    "thumb": "images/gallery/thumb/13.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/14.jpg",
+    "thumb": "images/gallery/thumb/14.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/15.jpg",
+    "thumb": "images/gallery/thumb/15.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/16.jpg",
+    "thumb": "images/gallery/thumb/16.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/17.jpg",
+    "thumb": "images/gallery/thumb/17.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/18.jpg",
+    "thumb": "images/gallery/thumb/18.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/19.jpg",
+    "thumb": "images/gallery/thumb/19.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/20.jpg",
+    "thumb": "images/gallery/thumb/20.jpg",
+    "w": 1066,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/21.jpg",
+    "thumb": "images/gallery/thumb/21.jpg",
     "w": 1067,
     "h": 1600
   }

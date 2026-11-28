@@ -13,7 +13,7 @@ window.WEDDING = {
   showThemeSwitcher: true,
 
   // GitHub Pages 주소 (끝에 / 포함). 예: 'https://아이디.github.io/wedding/'
-  siteUrl: '',
+  siteUrl: 'https://sme0728.github.io/wedding-invi/',
 
   // 신랑·신부. father/mother를 채우면 "OOO·OOO의 장남 완범" 줄이 표시됩니다.
   groom: { name: '송완범', firstName: '완범', father: '', mother: '', order: '장남' },
