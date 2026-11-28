@@ -40,3 +40,10 @@ export function formatKoreanDate(d) {
   const min = d.minute ? ` ${d.minute}분` : '';
   return `${d.year}년 ${d.month}월 ${d.day}일 ${weekdayKo(d)}요일 ${time}${min}`;
 }
+
+/** Date → 'YYYY.MM.DD' (KST) */
+export function formatDotDate(date) {
+  const k = new Date(date.getTime() + KST_OFFSET);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${k.getUTCFullYear()}.${p(k.getUTCMonth() + 1)}.${p(k.getUTCDate())}`;
+}

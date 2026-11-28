@@ -15,6 +15,7 @@ import * as location_ from './sections/location.js';
 import * as rsvp from './sections/rsvp.js';
 import * as daejeon from './sections/daejeon.js';
 import * as matching from './sections/matching.js';
+import * as guestbook from './sections/guestbook.js';
 import * as nav from './sections/nav.js';
 
 const cfg = window.WEDDING;
@@ -45,29 +46,40 @@ const SECTIONS = [
   ['location', location_],
   ['location', rsvp],
   ['daejeon', daejeon],
-  ['matching', matching]
+  ['matching', matching],
+  ['guestbook', guestbook]
 ];
 
-for (const [id, mod] of SECTIONS) {
-  const el = document.getElementById(id);
-  if (!el) continue;
-  try {
-    mod.render(el, cfg, ctx);
-  } catch (err) {
-    console.error(`[${id}]`, err);
-    el.hidden = true;
+async function boot() {
+  // 개발·미리보기용: ?mockapi 를 붙이면 가짜 API로 방명록·참석·사진 올리기를 시험해 볼 수 있습니다.
+  if (params.has('mockapi')) {
+    const { createMockApi } = await import('./lib/mock-api.js');
+    ctx.api = createMockApi({ failUploadCall: Number(params.get('failupload')) || 0 });
   }
+
+  for (const [id, mod] of SECTIONS) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    try {
+      mod.render(el, cfg, ctx);
+    } catch (err) {
+      console.error(`[${id}]`, err);
+      el.hidden = true;
+    }
+  }
+
+  // 결혼식 이후에는 "사진 올리기"를 커버 바로 아래로 올립니다.
+  const upload = document.getElementById('upload');
+  if (ctx.phase.afterWedding && upload && !upload.hidden && upload.childElementCount) {
+    document.getElementById('nav').after(upload);
+  }
+
+  for (const el of document.querySelectorAll('main > section')) {
+    if (!el.childElementCount) el.hidden = true;
+  }
+
+  try { nav.render(document.getElementById('nav'), cfg, ctx); } catch (err) { console.error('[nav]', err); }
+  observeReveal(document);
 }
 
-// 결혼식 이후에는 "사진 올리기"를 커버 바로 아래로 올립니다.
-const upload = document.getElementById('upload');
-if (ctx.phase.afterWedding && upload && !upload.hidden && upload.childElementCount) {
-  document.getElementById('nav').after(upload);
-}
-
-for (const el of document.querySelectorAll('main > section')) {
-  if (!el.childElementCount) el.hidden = true;
-}
-
-try { nav.render(document.getElementById('nav'), cfg, ctx); } catch (err) { console.error('[nav]', err); }
-observeReveal(document);
+boot();

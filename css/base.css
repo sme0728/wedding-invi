@@ -302,3 +302,19 @@ a { color: inherit; }
 select.input { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 .form-error { min-height: 1.2em; margin: 0 0 8px; color: #c0392b; font-size: 13px; }
 .form-error:empty { display: none; }
+
+/* 방명록 */
+.gb-form { margin-bottom: 24px; }
+.gb-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gb-form__count { display: block; margin: -10px 0 12px; text-align: right; font-size: 11px; color: var(--text-muted); }
+.gb-list { margin: 0; padding: 0; list-style: none; text-align: left; }
+.gb-item { padding: 16px 4px; border-bottom: 1px solid var(--line); }
+.gb-item__head { display: flex; align-items: baseline; gap: 8px; }
+.gb-item__name { font-size: 14px; }
+.gb-item__date { font-size: 11px; color: var(--text-muted); }
+.gb-item__del { margin-left: auto; border: 0; background: none; padding: 4px; font-size: 11px; color: var(--text-muted); cursor: pointer; }
+.gb-item__msg { margin: 6px 0 0; font-size: 14px; white-space: pre-wrap; line-height: 1.7; }
+.gb-empty { padding: 24px 0; text-align: center; font-size: 13px; }
+.gb-pager { display: flex; gap: 4px; justify-content: center; margin-top: 16px; }
+.gb-pager__btn { min-width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 13px; cursor: pointer; }
+.gb-pager__btn[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }

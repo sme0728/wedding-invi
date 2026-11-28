@@ -34,3 +34,9 @@ test('formatKoreanDate', () => {
   assert.equal(formatKoreanDate({ ...W, hour: 15, minute: 0 }), '2027년 5월 29일 토요일 오후 3시');
   assert.equal(formatKoreanDate({ ...W, hour: 11, minute: 0 }), '2027년 5월 29일 토요일 오전 11시');
 });
+
+test('formatDotDate uses KST', async () => {
+  const { formatDotDate } = await import('../js/lib/date.js');
+  assert.equal(formatDotDate(new Date('2027-05-28T15:30:00Z')), '2027.05.29');
+  assert.equal(formatDotDate(new Date('2027-01-02T00:00:00Z')), '2027.01.02');
+});
