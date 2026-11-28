@@ -34,7 +34,7 @@ function eventInfo(cfg) {
   const start = weddingInstant(cfg.date);
   const end = new Date(start.getTime() + DURATION_MS);
   const title = `${cfg.groom.name} ♥ ${cfg.bride.name} 결혼식`;
-  const location = [cfg.venue.name, cfg.venue.hall, cfg.venue.address].filter(Boolean).join(' ');
+  const location = [cfg.venue.name, cfg.venue.address].filter(Boolean).join(' ');
   return { start, end, title, location, details: cfg.siteUrl || '' };
 }
 

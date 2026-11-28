@@ -45,7 +45,7 @@ function calendarButtons(cfg, ctx) {
 
 export function render(root, cfg, ctx) {
   const v = cfg.venue;
-  const place = [v.name, v.hall].filter(Boolean).join(' ');
+  const place = v.name;
   put(root,
     secTitle('Location', '오시는 길'),
     h('div', { class: 'venue', 'data-reveal': '' },
