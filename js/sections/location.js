@@ -29,7 +29,11 @@ function routeMap(v, place) {
   const legend = Array.isArray(v.mapLegend) && v.mapLegend.length
     ? h('ul', { class: 'route-legend' }, v.mapLegend.map((r) => h('li', { class: 'route-legend__item' },
         h('span', { class: 'route-legend__swatch', style: `background:${r.color}`, 'aria-hidden': 'true' }),
-        h('span', { class: 'route-legend__label' }, r.label),
+        h('span', { class: 'route-legend__label' },
+          r.kind ? `${r.kind} : ` : null,
+          isBlank(r.url)
+            ? (r.name || r.label)
+            : h('a', { class: 'route-legend__link', href: r.url, target: '_blank', rel: 'noopener' }, r.name || r.label)),
         isBlank(r.note) ? null : h('span', { class: 'route-legend__note' }, r.note))))
     : null;
   return h('figure', { class: 'venue__map' },

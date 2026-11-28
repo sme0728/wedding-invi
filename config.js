@@ -40,11 +40,11 @@ window.WEDDING = {
     parking: '',
     // 약도 이미지 (누르면 크게 보기)
     mapImage: 'images/map_direction_final.jpg',
-    // 약도 아래 경로 설명: color 는 약도에 그린 선 색과 맞춰 주세요
+    // 약도 아래 경로 설명: name 을 누르면 url(네이버지도)이 열려요. color 는 약도 선 색과 맞춰 주세요
     mapLegend: [
-      { label: '지하철 : 대전 1호선 정부청사역 4번 출구', note: '도보 약 10분', color: '#43B045' },
-      { label: '시외버스 : 정부대전청사 시외버스정류장', note: '도보 약 10분', color: '#0707CB' },
-      { label: '고속버스 : 대전청사 고속버스 둔산정류소', note: '도보 약 10분', color: '#900AE5' }
+      { kind: '지하철', name: '대전 1호선 정부청사역 4번 출구', url: 'https://naver.me/5wrJxIBA', note: '도보 약 10분', color: '#43B045' },
+      { kind: '시외버스', name: '정부대전청사 시외버스정류장', url: 'https://naver.me/FAA0Dlb6', note: '도보 약 10분', color: '#0707CB' },
+      { kind: '고속버스', name: '대전청사 고속버스 둔산정류소', url: 'https://naver.me/58q2Yf2e', note: '도보 약 10분', color: '#900AE5' }
     ]
   },
 
