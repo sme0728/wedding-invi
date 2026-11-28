@@ -1,6 +1,9 @@
 /* 테마를 화면이 그려지기 전에 적용합니다 (<head>에서 config.js 다음에 로드). */
-var THEMES = ['forest', 'chalk', 'minimal', 'pastel'];
-var THEME_NAMES = { forest: '포레스트', chalk: '칠판', minimal: '미니멀', pastel: '파스텔' };
+var THEMES = ['forest', 'chalk', 'minimal', 'pastel', 'hanji', 'bluehour', 'postcard'];
+var THEME_NAMES = {
+  forest: '포레스트', chalk: '칠판', minimal: '미니멀', pastel: '파스텔',
+  hanji: '한지 편지', bluehour: '블루 아워', postcard: '여행 엽서'
+};
 
 function resolveTheme(search, configTheme) {
   var m = /[?&]theme=([a-z]+)/.exec(search || '');

@@ -24,7 +24,7 @@ GitHub Pages로 올리는 정적 모바일 청첩장입니다. 빌드 과정이 
 index.html          페이지 뼈대, 카톡 썸네일 태그
 config.js           ← 내용은 여기서 고쳐요
 css/base.css        공통 레이아웃
-css/themes/         테마 4종 (forest, chalk, minimal, pastel)
+css/themes/         테마 7종 (forest, chalk, minimal, pastel, hanji, bluehour, postcard)
 js/main.js          시작점
 js/sections/        화면 구역별 코드
 js/lib/             날짜·링크·API 등 계산 코드 (테스트 있음)

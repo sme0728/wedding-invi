@@ -7,7 +7,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 window.WEDDING = {
-  // 디자인 테마: 'forest'(포레스트 필름) | 'chalk'(칠판 편지) | 'minimal'(미니멀 갤러리) | 'pastel'(부케 파스텔)
+  // 디자인 테마: forest | chalk | minimal | pastel | hanji | bluehour | postcard
   theme: 'forest',
   // 테마 미리보기 버튼 표시. 최종 테마를 고른 뒤 false로 바꿔 주세요.
   showThemeSwitcher: true,

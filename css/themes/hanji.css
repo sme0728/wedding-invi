@@ -1,0 +1,47 @@
+/* 한지 편지 — 손으로 건넨 청첩장처럼 담백한 종이와 붉은 인장 */
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap');
+
+:root {
+  --bg: #F1E9D7;
+  --bg-alt: #E8DDC5;
+  --text: #332B24;
+  --text-muted: #6B5F51;
+  --accent: #9E4038;
+  --accent-contrast: #FFF9EE;
+  --line: #D8C9AD;
+  --card: #F7F1E5;
+  --font-title: 'Gowun Batang', 'Nanum Myeongjo', serif;
+  --font-body: 'Gowun Dodum', 'Apple SD Gothic Neo', sans-serif;
+  --font-accent: 'Gowun Batang', serif;
+  --radius: 2px;
+  --shadow: 0 8px 22px rgba(64, 48, 31, .12);
+}
+body { background: #D7CBB4; }
+.page {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .30 0 0 0 0 .20 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.cover { height: auto; min-height: 0; max-height: none; padding: 20px 18px 0; background: var(--bg); color: var(--text); }
+.cover__photo { position: relative; inset: auto; height: 62vh; height: 62svh; max-height: 600px; border: 7px solid #F8F3E8; outline: 1px solid #C7B899; outline-offset: 3px; box-shadow: var(--shadow); }
+.cover__photo img { position: absolute; inset: 0; }
+.cover__photo::after { background: linear-gradient(180deg, transparent 55%, rgba(37, 30, 23, .22)); }
+.cover__text { position: relative; bottom: auto; padding: 42px 4px 58px; }
+.cover__stamp { display: grid; place-items: center; position: absolute; right: 12px; top: 12px; width: 48px; height: 48px; border: 1px solid var(--accent); outline: 1px solid var(--accent); outline-offset: -5px; background: rgba(241, 233, 215, .88); color: var(--accent); font-family: var(--font-accent); font-size: 10px; line-height: 1.2; text-align: center; transform: rotate(7deg); }
+.cover__eyebrow { color: var(--text-muted); font-style: normal; }
+.cover__names { font-size: 28px; font-weight: 400; }
+.cover__amp { color: var(--accent); }
+.cover__date { letter-spacing: .08em; }
+.cover__venue { color: var(--text-muted); }
+.cover__scroll { display: none; }
+.sec { padding-top: 72px; padding-bottom: 72px; }
+.sec + .sec { border-top-style: dashed; }
+.sec-title__eyebrow { color: var(--accent); font-style: normal; }
+.sec-title__main { font-weight: 400; letter-spacing: .04em; }
+.sec-title__main::after { content: ''; display: block; width: 34px; margin: 14px auto 0; border-top: 1px solid var(--accent); }
+.greeting__text, .story__text { line-height: 2.15; }
+.story__year { color: var(--accent); }
+.story__photo { border: 5px solid #F8F3E8; box-shadow: 0 5px 16px rgba(64, 48, 31, .13); }
+.gallery__item { border: 3px solid #F8F3E8; }
+.nav { background: rgba(241, 233, 215, .96); }
+.btn--primary, .nav__chip.is-active { background: var(--accent); border-color: var(--accent); }
+.share { background: #E8DDC5; }

@@ -1,0 +1,54 @@
+/* 블루 아워 — 해가 진 직후의 남색과 사진관 은박 프레임 */
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap');
+
+:root {
+  --bg: #172333;
+  --bg-alt: #202F42;
+  --text: #E8EDF2;
+  --text-muted: #AAB8C8;
+  --accent: #C8B98A;
+  --accent-contrast: #182333;
+  --line: rgba(210, 221, 231, .18);
+  --card: #203147;
+  --font-title: 'Gowun Batang', 'Nanum Myeongjo', serif;
+  --font-body: 'Gowun Dodum', 'Apple SD Gothic Neo', sans-serif;
+  --font-accent: 'Gowun Batang', serif;
+  --radius: 3px;
+  --shadow: 0 12px 32px rgba(4, 12, 23, .28);
+}
+body { background: #101B29; }
+.page {
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at 50% 16%, rgba(83, 112, 145, .13), transparent 48%);
+}
+.cover { height: auto; min-height: 0; max-height: none; padding: 18px 18px 0; background: var(--bg); color: var(--text); }
+.cover__photo { position: relative; inset: auto; height: 68vh; height: 68svh; max-height: 680px; border: 1px solid rgba(220, 207, 164, .7); padding: 5px; background: #172333; }
+.cover__photo img { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); }
+.cover__photo::after { inset: 5px; background: linear-gradient(180deg, rgba(13, 24, 38, .08), transparent 38%, rgba(13, 24, 38, .38)); }
+.cover__text { position: static; padding: 38px 4px 58px; }
+.cover__stamp { display: block; position: absolute; right: 20px; bottom: 18px; color: var(--accent); font-family: var(--font-accent); font-size: 13px; letter-spacing: .12em; }
+.cover__eyebrow { color: var(--accent); }
+.cover__names { font-size: 30px; font-weight: 400; letter-spacing: .04em; }
+.cover__amp { color: var(--accent); }
+.cover__date { letter-spacing: .16em; }
+.cover__scroll { display: none; }
+.sec { padding-top: 78px; padding-bottom: 78px; }
+.sec + .sec { border-top-color: rgba(210, 221, 231, .14); }
+.sec-title__eyebrow { color: var(--accent); }
+.sec-title__main { font-size: 26px; font-weight: 400; letter-spacing: .06em; }
+.sec-title__main::after { content: '✦'; display: block; margin-top: 15px; color: var(--accent); font-size: 12px; }
+.greeting__text, .story__text { line-height: 2.15; }
+.story__year { color: var(--accent); }
+.story__photo { border: 1px solid rgba(220, 207, 164, .55); padding: 4px; background: #172333; }
+.nav { background: rgba(23, 35, 51, .97); }
+.nav__chip { color: var(--text-muted); }
+.nav__chip.is-active { background: var(--accent); color: var(--accent-contrast); }
+.btn { border-color: rgba(210, 221, 231, .35); }
+.input, .textarea, .choice span { background: rgba(8, 17, 28, .28); border-color: rgba(210, 221, 231, .24); color: var(--text); }
+.input::placeholder, .textarea::placeholder { color: rgba(232, 237, 242, .48); }
+.choice input:checked + span, .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.gallery__item { background: #111E2D; }
+.share { background: #202F42; }
+.is-sun { color: #F0A49A; }
+.form-error, .up-item__note, .up-item.is-fail .up-item__status, .up-item.is-skip .up-item__status { color: #F3A39B; }
+select.input option { color: #1C1C1C; }

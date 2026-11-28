@@ -25,7 +25,7 @@
 
 | 항목 | 넣을 내용 |
 |---|---|
-| `theme` | 최종 테마: `forest`, `chalk`, `minimal`, `pastel` 중 하나 |
+| `theme` | 최종 테마: `forest`, `chalk`, `minimal`, `pastel`, `hanji`, `bluehour`, `postcard` 중 하나 |
 | `groom` / `bride` | 혼주 성함을 넣으면 "○○○ · ○○○의 장남 완범" 줄이 생겨요 |
 | `venue` | 홀 이름, 주소, 전화, 주차 안내, **위도/경도** (아래 팁 참고) |
 | `greeting`, `story` | 초대 문구, 우리 이야기 문구 |
@@ -124,7 +124,7 @@ python tools/devserver.py
 
 ## 8단계. 최종 테마 고르기
 
-1. 휴대폰에서 화면 왼쪽 아래 🎨 버튼으로 4가지 테마를 비교해 보세요.
+1. 휴대폰에서 화면 왼쪽 아래 🎨 버튼으로 7가지 테마를 비교해 보세요.
 2. 마음에 드는 테마를 `config.js`의 `theme`에 적고, `showThemeSwitcher: false`로 바꿔 🎨 버튼을 숨긴 뒤 push.
 
 ## 9단계. 휴대폰으로 최종 점검
