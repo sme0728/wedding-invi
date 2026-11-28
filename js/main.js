@@ -16,6 +16,7 @@ import * as rsvp from './sections/rsvp.js';
 import * as daejeon from './sections/daejeon.js';
 import * as matching from './sections/matching.js';
 import * as guestbook from './sections/guestbook.js';
+import * as upload_ from './sections/upload.js';
 import * as nav from './sections/nav.js';
 
 const cfg = window.WEDDING;
@@ -47,7 +48,8 @@ const SECTIONS = [
   ['location', rsvp],
   ['daejeon', daejeon],
   ['matching', matching],
-  ['guestbook', guestbook]
+  ['guestbook', guestbook],
+  ['upload', upload_]
 ];
 
 async function boot() {

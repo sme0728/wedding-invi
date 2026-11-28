@@ -318,3 +318,18 @@ select.input { appearance: none; -webkit-appearance: none; background-image: lin
 .gb-pager { display: flex; gap: 4px; justify-content: center; margin-top: 16px; }
 .gb-pager__btn { min-width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 13px; cursor: pointer; }
 .gb-pager__btn[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+
+/* 사진 올리기 */
+.upload__closed, .upload__lead { margin: 0 0 20px; font-size: 14px; white-space: pre-line; }
+.upload__box { display: grid; gap: 10px; }
+.upload__box .field { margin-bottom: 0; }
+.up-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.up-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.up-list:empty { display: none; }
+.up-item { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding: 8px 10px; border-radius: 8px; background: var(--bg-alt); font-size: 12px; }
+.up-item__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.up-item__status { font-weight: 600; }
+.up-item__note { grid-column: 1 / -1; color: #c0392b; font-size: 11px; }
+.up-item.is-done .up-item__status { color: var(--accent); }
+.up-item.is-fail .up-item__status, .up-item.is-skip .up-item__status { color: #c0392b; }
+.upload__note { margin: 0; font-size: 12px; text-align: center; }
