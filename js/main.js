@@ -1,6 +1,7 @@
 // 청첩장 진입점: 공통 ctx를 만들고 섹션을 순서대로 그립니다.
 import { getPhase } from './lib/phase.js';
 import { detectEnv } from './lib/env.js';
+import { createApi } from './lib/api.js';
 import { toast } from './ui/toast.js';
 import { copyText } from './ui/clipboard.js';
 import { openModal } from './ui/modal.js';
@@ -22,14 +23,12 @@ const params = new URLSearchParams(location.search);
 const nowParam = params.get('now');
 const now = nowParam && !isNaN(new Date(nowParam)) ? new Date(nowParam) : new Date();
 
-const unavailable = () => Promise.reject(Object.assign(new Error('unavailable'), { name: 'ApiUnavailableError' }));
-
 const ctx = {
   now,
   params,
   phase: getPhase(now, cfg, { previewUpload: params.get('preview') === 'upload' }),
   env: detectEnv(navigator.userAgent, navigator.maxTouchPoints || 0),
-  api: { available: false, get: unavailable, post: unavailable },
+  api: createApi(cfg.appsScriptUrl),
   toast,
   copy: copyText,
   openModal
