@@ -43,7 +43,7 @@ function dday(cfg, ctx) {
 
 export function render(root, cfg, ctx) {
   put(root,
-    secTitle('INVITATION', '초대합니다'),
+    secTitle('Invitation', '초대합니다'),
     h('p', { class: 'greeting__text', 'data-reveal': '' }, cfg.greeting),
     h('div', { class: 'parents', 'data-reveal': '' }, parentsLine(cfg.groom), parentsLine(cfg.bride)),
     h('p', { class: 'greeting__when', 'data-reveal': '' }, formatKoreanDate(cfg.date),

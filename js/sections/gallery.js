@@ -38,7 +38,7 @@ async function open(items, index) {
 export function render(root) {
   const grid = h('div', { class: 'gallery__grid', 'data-reveal': '' });
   const more = h('button', { type: 'button', class: 'btn gallery__more', hidden: true }, '사진 더보기');
-  root.append(secTitle('GALLERY', '우리의 순간들'), grid, more);
+  root.append(secTitle('Gallery', '우리의 순간들'), grid, more);
 
   fetch('images/gallery/manifest.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : []))

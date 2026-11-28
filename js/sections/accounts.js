@@ -25,7 +25,7 @@ function group(title, list, ctx) {
 
 export function render(root, cfg, ctx) {
   put(root,
-    secTitle('WITH HEART', '마음 전하실 곳'),
+    secTitle('With heart', '마음 전하실 곳'),
     h('p', { class: 'accounts__note muted', 'data-reveal': '' },
       '참석이 어려우신 분들을 위해 계좌번호를 함께 적어 두었어요.\n너그러운 마음으로 양해 부탁드립니다.'),
     group('신랑측 계좌번호', cfg.accounts.groom, ctx),

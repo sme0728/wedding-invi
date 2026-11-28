@@ -12,9 +12,11 @@ export function coverDateText(d) {
 export function render(root, cfg) {
   root.append(
     h('div', { class: 'cover__photo' },
-      h('img', { src: 'images/cover.jpg', alt: `${cfg.groom.name}, ${cfg.bride.name} 웨딩 사진`, fetchpriority: 'high', decoding: 'async' })),
+      h('img', { src: 'images/cover.jpg', alt: `${cfg.groom.name}, ${cfg.bride.name} 웨딩 사진`, fetchpriority: 'high', decoding: 'async' }),
+      h('span', { class: 'cover__stamp', 'aria-hidden': 'true' }, `'${String(cfg.date.year).slice(2)} ${cfg.date.month} ${cfg.date.day}`)),
     h('div', { class: 'cover__text' },
-      h('p', { class: 'cover__eyebrow' }, 'WEDDING INVITATION'),
+      h('p', { class: 'cover__eyebrow' }, 'Wedding invitation'),
+      h('p', { class: 'cover__big', 'aria-hidden': 'true' }, `${pad(cfg.date.month)}.${pad(cfg.date.day)}`),
       h('h1', { class: 'cover__names' },
         h('span', null, cfg.groom.name),
         h('span', { class: 'cover__amp', 'aria-label': '그리고' }, '&'),

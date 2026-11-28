@@ -10,7 +10,7 @@ function chapter(year, src, alt, text, mod) {
 export function render(root, cfg) {
   const s = cfg.story;
   put(root,
-    secTitle('OUR STORY', `“${s.title}”`),
+    secTitle('Our story', `“${s.title}”`),
     chapter(s.beforeLabel, 'images/story-before.jpg', `${s.beforeLabel}년의 두 사람`, s.before, 'before'),
     h('div', { class: 'story__bridge', 'aria-hidden': 'true' }, h('span')),
     chapter(s.afterLabel, 'images/story-after.jpg', `${s.afterLabel}년의 두 사람`, s.after, 'after'));

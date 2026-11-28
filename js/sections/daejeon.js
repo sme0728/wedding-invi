@@ -42,7 +42,7 @@ export function render(root, cfg) {
   }
 
   put(root,
-    secTitle('ENJOY DAEJEON', '대전 즐기기'),
+    secTitle('Enjoy Daejeon', '대전 즐기기'),
     h('p', { class: 'muted daejeon__note', 'data-reveal': '' }, '멀리서 와주시는 만큼 대전도 즐겁게 둘러보고 가세요!'),
     h('div', { class: 'tabs', role: 'tablist', 'data-reveal': '' }, tabs.map(([key, label]) => {
       buttons[key] = h('button', { type: 'button', class: 'tabs__btn', role: 'tab', 'aria-controls': `spots-${key}`, onclick: () => select(key) }, label);

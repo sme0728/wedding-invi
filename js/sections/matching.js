@@ -20,7 +20,7 @@ export function render(root, cfg, ctx) {
   const label = !ctx.phase.matchingOpen ? '신청이 마감되었어요' : ready ? '신청하기' : '신청서 준비 중이에요';
 
   put(root,
-    secTitle('NEW CONNECTION', '결혼식에서 새로운 인연 찾기'),
+    secTitle('New connection', '결혼식에서 새로운 인연 찾기'),
     h('p', { class: 'matching__intro', 'data-reveal': '' },
       '저희의 소중한 지인분들 중 좋은 인연을 기다리는 분이 계신가요?\n두 사람이 오작교가 되어 드릴게요 💌'),
     h('ol', { class: 'steps' }, STEPS.map(([icon, title, desc], i) =>

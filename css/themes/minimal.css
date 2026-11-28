@@ -1,0 +1,56 @@
+/* ③ 미니멀 갤러리 — 흰 벽에 걸린 사진과 작품 설명판처럼. 왼쪽 정렬, 가는 숫자 */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+:root {
+  --bg: #FFFFFF;
+  --bg-alt: #F3F3F0;
+  --text: #1C1C1A;
+  --text-muted: #6E6E69;
+  --accent: #1C1C1A;
+  --accent-contrast: #FFFFFF;
+  --point: #5E6B3A;
+  --line: #E6E6E2;
+  --card: #FFFFFF;
+  --font-title: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+  --font-body: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+  --font-accent: 'Pretendard Variable', Pretendard, sans-serif;
+  --radius: 2px;
+  --shadow: none;
+}
+body { background: var(--bg-alt); letter-spacing: -0.01em; }
+
+/* 커버: 사진 아래 설명판 */
+.cover { height: auto; min-height: 0; max-height: none; background: var(--bg); color: var(--text); }
+.cover__photo { position: relative; inset: auto; height: 76vh; height: 76svh; max-height: 740px; }
+.cover__photo img { position: absolute; inset: 0; }
+.cover__photo::after { display: none; }
+.cover__text { position: static; display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 4px 18px; padding: 28px var(--gutter) 48px; text-align: left; }
+.cover__big { display: block; grid-row: 1 / span 4; margin: 0; font-size: 64px; font-weight: 200; line-height: .9; letter-spacing: -0.04em; color: var(--point); }
+.cover__eyebrow { margin: 0; font-style: normal; font-size: 12px; color: var(--text-muted); }
+.cover__names { justify-content: flex-start; gap: 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.cover__amp { font-size: 16px; font-weight: 300; color: var(--text-muted); }
+.cover__date, .cover__venue { margin: 0; font-size: 13px; letter-spacing: 0; color: var(--text-muted); }
+.cover__scroll { display: none; }
+
+/* 섹션: 왼쪽 정렬 */
+.sec { text-align: left; padding-top: 72px; padding-bottom: 72px; }
+.sec-title { margin-bottom: 28px; }
+.sec-title__eyebrow { font-style: normal; font-size: 12px; color: var(--text-muted); }
+.sec-title__main { font-size: 26px; font-weight: 300; letter-spacing: -0.03em; }
+.greeting__text, .story__text { line-height: 1.9; }
+.cal { margin-left: 0; }
+.dday__label { font-family: var(--font-body); font-size: 56px; font-weight: 200; letter-spacing: -0.04em; color: var(--point); }
+.cal__d.is-day { background: var(--point); }
+.story__year { font-weight: 200; font-size: 40px; letter-spacing: -0.03em; color: var(--text); }
+.story__photo { border-radius: 0; box-shadow: none; }
+.story__chapter--after .story__photo { margin-left: 0; }
+.story__bridge span { left: 12px; border-left: 1px solid var(--line); opacity: 1; }
+.venue__addr { justify-content: flex-start; }
+.map-note, .upload__note, .daejeon__foot { text-align: left; }
+.btn { border-radius: 2px; }
+.tabs { justify-content: flex-start; }
+.tabs__btn, .choice span, .input, .textarea { border-radius: 2px; }
+.nav__chip { border-radius: 2px; }
+.matching__deadline { color: var(--point); }
+.gallery__item { border-radius: 0; }
+.share { text-align: left; }

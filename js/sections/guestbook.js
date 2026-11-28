@@ -125,7 +125,7 @@ export function render(root, cfg, ctx) {
   });
 
   put(root,
-    secTitle('GUESTBOOK', '방명록'),
+    secTitle('Guestbook', '방명록'),
     form,
     list,
     pager);

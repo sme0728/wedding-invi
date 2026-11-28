@@ -1,0 +1,66 @@
+/* ② 칠판 편지 — 2017년 "기다리고 있었어" 칠판, 분필 손글씨와 별 */
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&display=swap');
+
+:root {
+  --bg: #2E4A3F;
+  --bg-alt: #263E35;
+  --text: #EEEDE3;
+  --text-muted: #B8C2B4;
+  --accent: #F1E2A4;
+  --accent-contrast: #23362E;
+  --line: rgba(238, 237, 227, 0.18);
+  --card: #35544A;
+  --font-title: 'Nanum Pen Script', cursive;
+  --font-body: 'Gowun Dodum', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  --font-accent: 'Nanum Pen Script', cursive;
+  --radius: 6px;
+  --shadow: none;
+}
+body { background: #1D3029; }
+.page {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 분필 제목 + 별 */
+.sec-title__eyebrow { font-size: 20px; font-style: normal; color: var(--text-muted); }
+.sec-title__main { display: inline-block; position: relative; padding: 0 30px 8px; font-size: 38px; font-weight: 400; line-height: 1.2; }
+.sec-title__main::before {
+  content: ''; position: absolute; right: 0; top: -2px; width: 22px; height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.6 6.3 6.8.4-5.2 4.4 1.7 6.6L12 16.6l-5.9 3.6 1.7-6.6L2.6 9.2l6.8-.4z' fill='none' stroke='%23F1E2A4' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(12deg);
+}
+.sec-title__main::after {
+  content: ''; position: absolute; left: 16px; right: 16px; bottom: 0; height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C40 2 80 7 120 4 S180 3 198 5' fill='none' stroke='%23EEEDE3' stroke-opacity='.7' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* 커버 */
+.cover__photo::after { background: linear-gradient(180deg, rgba(20,35,28,.1) 0%, rgba(20,35,28,0) 35%, rgba(20,35,28,.2) 55%, rgba(25,42,34,.92) 100%); }
+.cover__eyebrow { font-size: 22px; font-style: normal; }
+.cover__names { font-size: 46px; font-weight: 400; gap: 10px; }
+.cover__amp { font-size: 34px; color: var(--accent); }
+.cover__date { letter-spacing: .06em; }
+
+/* 본문 */
+body, .greeting__text, .story__text { line-height: 1.9; }
+.dday__label { font-size: 56px; font-weight: 400; line-height: 1.1; }
+.story__year { font-size: 40px; }
+.story__photo { border-radius: 2px; border: 7px solid #EEEDE3; box-shadow: 0 10px 24px rgba(0,0,0,.28); }
+.story__chapter--before .story__photo { transform: rotate(-1.4deg); }
+.story__chapter--after .story__photo { transform: rotate(1.2deg); }
+.story__bridge span { border-left-color: var(--text); border-left-style: dashed; opacity: .4; }
+.is-sun { color: #F3A39B; }
+.cal__month { font-size: 26px; }
+
+.btn { background: transparent; border-color: rgba(238, 237, 227, .45); color: var(--text); }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.input, .textarea, .choice span { background: rgba(0, 0, 0, .14); border-color: rgba(238, 237, 227, .28); }
+.input::placeholder, .textarea::placeholder { color: rgba(238, 237, 227, .5); }
+.choice input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.nav { background: #2A443A; }
+.modal { background: #2E4A3F; }
+.gallery__item { background: #26403A; }
+.step__icon { background: rgba(0, 0, 0, .18); }
+.form-error, .up-item__note, .up-item.is-fail .up-item__status, .up-item.is-skip .up-item__status { color: #F3A39B; }
+select.input option { color: #1c1c1c; }

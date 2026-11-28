@@ -15,7 +15,7 @@ const extOf = (file) => {
 export function render(root, cfg, ctx) {
   if (!ctx.phase.uploadOpen) {
     put(root,
-      secTitle('YOUR PHOTOS', '결혼식 사진 올리기'),
+      secTitle('Your photos', '결혼식 사진 올리기'),
       h('p', { class: 'upload__closed', 'data-reveal': '' }, '결혼식 당일부터 사진을 올려주세요 📸\n하객분들의 시선으로 담은 저희 모습이 궁금해요!'));
     return;
   }
@@ -98,7 +98,7 @@ export function render(root, cfg, ctx) {
   }
 
   put(root,
-    secTitle('YOUR PHOTOS', '결혼식 사진 올리기'),
+    secTitle('Your photos', '결혼식 사진 올리기'),
     h('p', { class: 'upload__lead', 'data-reveal': '' }, '오늘 찍어주신 사진을 나눠 주세요.\n두 사람에게 가장 소중한 선물이 될 거예요.'),
     h('div', { class: 'card upload__box', 'data-reveal': '' },
       field('보내는 분', nameInput),
