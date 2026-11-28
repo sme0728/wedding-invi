@@ -38,6 +38,12 @@ export function createApi(baseUrl, fetchImpl = (...a) => fetch(...a)) {
   };
 }
 
+/** 같은 요청을 다시 보내도 서버가 한 번만 처리하도록 붙이는 요청 ID */
+export function newReqId() {
+  if (globalThis.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+}
+
 const defaultSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** 네트워크·일시 오류만 1s, 2s, 4s… 간격으로 재시도. 입력 오류(invalid 등)는 바로 실패. */

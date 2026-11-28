@@ -13,6 +13,7 @@ export function getPhase(now, cfg, opts = {}) {
     afterWedding: t > weddingEnd,
     rsvpOpen: t <= endOfDayKST(cfg.rsvp.deadline).getTime(),
     matchingOpen: t <= endOfDayKST(cfg.matching.deadline).getTime(),
-    uploadOpen: Boolean(opts.previewUpload) || (t >= openAt && t <= closeAt)
+    uploadOpen: Boolean(opts.previewUpload) || (t >= openAt && t <= closeAt),
+    uploadClosed: !opts.previewUpload && t > closeAt
   };
 }

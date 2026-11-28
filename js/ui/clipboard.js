@@ -1,11 +1,9 @@
-/** 클립보드 복사. 최신 API → 구형 execCommand 폴백 (카톡 인앱 대응). 성공 여부 반환. */
-export async function copyText(text) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch (e) { /* 폴백으로 진행 */ }
+/**
+ * 클립보드 복사. 성공 여부 반환.
+ * iOS·카톡 인앱에서는 탭한 순간(동기) 안에 복사해야 하므로 execCommand를 먼저 시도하고,
+ * 안 되면 최신 Clipboard API로 시도합니다.
+ */
+function legacyCopy(text) {
   try {
     const ta = document.createElement('textarea');
     ta.value = text;
@@ -20,6 +18,17 @@ export async function copyText(text) {
   } catch (e) {
     return false;
   }
+}
+
+export async function copyText(text) {
+  if (legacyCopy(text)) return true;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* 아래에서 실패 처리 */ }
+  return false;
 }
 
 /** 복사 후 결과를 토스트로 알려줍니다. */

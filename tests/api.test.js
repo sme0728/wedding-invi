@@ -76,3 +76,10 @@ test('withRetry gives up after retries', async () => {
 test('sha256Hex', async () => {
   assert.equal(await sha256Hex('1234'), '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
 });
+
+test('newReqId is unique and url-safe', async () => {
+  const { newReqId } = await import('../js/lib/api.js');
+  const ids = new Set(Array.from({ length: 200 }, () => newReqId()));
+  assert.equal(ids.size, 200);
+  for (const id of ids) assert.match(id, /^[A-Za-z0-9-]{12,64}$/);
+});

@@ -74,7 +74,7 @@ async function boot() {
 
   // 결혼식 이후에는 "사진 올리기"를 커버 바로 아래로 올립니다.
   const upload = document.getElementById('upload');
-  if (ctx.phase.afterWedding && upload && !upload.hidden && upload.childElementCount) {
+  if (ctx.phase.afterWedding && ctx.phase.uploadOpen && upload && !upload.hidden && upload.childElementCount) {
     document.getElementById('nav').after(upload);
   }
 

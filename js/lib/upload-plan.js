@@ -30,3 +30,8 @@ export function isSupportedImage(file) {
   if (!type && /\.(jpe?g|png|gif|webp)$/.test(name)) return 'ok';
   return 'not-image';
 }
+
+/** 업로드 실패를 다시 시도할지(retry: 일시적 네트워크·서버 혼잡) 건너뛸지(skip: 읽을 수 없는 사진 등) */
+export function uploadFailureKind(err) {
+  return err && (err.code === 'network' || err.code === 'busy') ? 'retry' : 'skip';
+}

@@ -47,3 +47,9 @@ test('buildIcs', () => {
   assert.ok(ics.includes('DTEND:20270529T053000Z\r\n'));
   assert.ok(ics.trimEnd().endsWith('END:VCALENDAR'));
 });
+
+test('externalIfKakao wraps only inside KakaoTalk', async () => {
+  const { externalIfKakao } = await import('../js/lib/links.js');
+  assert.equal(externalIfKakao('https://calendar.google.com/x', { kakao: true }), 'kakaotalk://web/openExternal?url=https%3A%2F%2Fcalendar.google.com%2Fx');
+  assert.equal(externalIfKakao('https://calendar.google.com/x', { kakao: false }), 'https://calendar.google.com/x');
+});

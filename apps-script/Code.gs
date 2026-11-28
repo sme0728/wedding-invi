@@ -68,6 +68,17 @@ function safeCell(v) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
+/** 같은 reqId가 6시간 안에 다시 오면 true (응답만 유실돼 재전송된 경우 중복 저장 방지) */
+function isDuplicateRequest(reqId) {
+  var id = str_(reqId);
+  if (!id) return false;
+  var cache = CacheService.getScriptCache();
+  var key = 'req:' + id.slice(0, 64);
+  if (cache.get(key)) return true;
+  cache.put(key, '1', 21600);
+  return false;
+}
+
 // ───────── 구글 서비스 연결 ─────────
 
 function json_(obj) {
@@ -121,6 +132,7 @@ function doPost(e) {
   try {
     var p = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (str_(p.website)) return json_({ ok: true }); // 봇이 채우는 숨은 칸
+    if ((p.action === 'rsvp' || p.action === 'upload') && isDuplicateRequest(p.reqId)) return json_({ ok: true, duplicate: true });
     switch (p.action) {
       case 'rsvp': return json_(addRsvp_(p));
       case 'guestbook_add': return json_(addGuestbook_(p));

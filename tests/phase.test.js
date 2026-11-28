@@ -40,3 +40,10 @@ test('afterWedding starts next KST day', () => {
   assert.equal(at('2027-05-29T14:59:59Z').afterWedding, false);
   assert.equal(at('2027-05-29T15:00:00Z').afterWedding, true);
 });
+
+test('uploadClosed after closeAt', () => {
+  const c = { ...cfg, upload: { ...cfg.upload, closeAt: '2027-06-30' } };
+  assert.equal(at('2027-06-30T14:59:00Z', c).uploadClosed, false);
+  assert.equal(at('2027-06-30T15:00:00Z', c).uploadClosed, true);
+  assert.equal(at('2028-01-01T00:00:00Z').uploadClosed, false);
+});

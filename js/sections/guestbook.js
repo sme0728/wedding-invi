@@ -62,7 +62,7 @@ export function render(root, cfg, ctx) {
 
   function askDelete(g) {
     let modal;
-    const pw = h('input', { class: 'input', type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: '20' });
+    const pw = h('input', { class: 'input', type: 'password', autocomplete: 'off', maxlength: '20' });
     const submit = h('button', { type: 'submit', class: 'btn btn--primary btn--block' }, '삭제하기');
     const form = h('form', { novalidate: true },
       field('작성할 때 정한 비밀번호', pw), submit);

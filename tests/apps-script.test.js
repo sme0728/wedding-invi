@@ -49,3 +49,14 @@ test('spreadsheet formula injection is neutralised', () => {
   assert.equal(gs.safeCell('+1'), "'+1");
   assert.equal(gs.safeCell('안녕'), '안녕');
 });
+
+test('isDuplicateRequest remembers reqId', () => {
+  const store = {};
+  const ctx = loadClassic('apps-script/Code.gs', {
+    CacheService: { getScriptCache: () => ({ get: (k) => store[k] ?? null, put: (k, v) => { store[k] = v; } }) }
+  });
+  assert.equal(ctx.isDuplicateRequest('abc123abc123'), false);
+  assert.equal(ctx.isDuplicateRequest('abc123abc123'), true);
+  assert.equal(ctx.isDuplicateRequest(''), false);
+  assert.equal(ctx.isDuplicateRequest(''), false);
+});

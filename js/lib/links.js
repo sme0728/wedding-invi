@@ -49,6 +49,11 @@ export function kakaoOpenExternal(url) {
   return `kakaotalk://web/openExternal?url=${enc(url)}`;
 }
 
+/** 카톡 인앱에서는 기본 브라우저로 열기 (구글 로그인·파일 열기가 막히는 경우) */
+export function externalIfKakao(url, env) {
+  return env && env.kakao ? kakaoOpenExternal(url) : url;
+}
+
 const icsText = (s) => String(s).replace(/[\\;,]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
 
 export function buildIcs(cfg) {

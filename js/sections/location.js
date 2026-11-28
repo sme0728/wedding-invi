@@ -1,7 +1,7 @@
 import { h, put, secTitle, isBlank } from '../ui/dom.js';
 import { copyWithToast } from '../ui/clipboard.js';
 import { openAppOrFallback } from '../ui/app-link.js';
-import { naverRoute, kakaoRoute, tmapRoute, googleCalendarUrl, kakaoOpenExternal } from '../lib/links.js';
+import { naverRoute, kakaoRoute, tmapRoute, googleCalendarUrl, externalIfKakao } from '../lib/links.js';
 
 const SOON = '자세한 안내는 곧 올려드릴게요.';
 
@@ -27,9 +27,9 @@ function infoBlock(icon, title, text) {
 
 function calendarButtons(cfg, ctx) {
   const icsAbs = new URL('assets/wedding.ics', location.href).href;
-  const icsHref = ctx.env.kakao ? kakaoOpenExternal(icsAbs) : 'assets/wedding.ics';
+  const icsHref = ctx.env.kakao ? externalIfKakao(icsAbs, ctx.env) : 'assets/wedding.ics';
   return h('div', { class: 'btn-row cal-btns', 'data-reveal': '' },
-    h('a', { class: 'btn', href: googleCalendarUrl(cfg), target: '_blank', rel: 'noopener' }, '구글 캘린더에 추가'),
+    h('a', { class: 'btn', href: externalIfKakao(googleCalendarUrl(cfg), ctx.env), target: '_blank', rel: 'noopener' }, '구글 캘린더에 추가'),
     h('a', { class: 'btn', href: icsHref, download: ctx.env.kakao ? null : 'wedding.ics' }, '다른 캘린더에 추가'));
 }
 

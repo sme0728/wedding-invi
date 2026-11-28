@@ -1,8 +1,8 @@
 import { h, put, secTitle } from '../ui/dom.js';
 import { field } from '../ui/form.js';
-import { resizeTarget, uploadFilename, isSupportedImage } from '../lib/upload-plan.js';
+import { resizeTarget, uploadFilename, isSupportedImage, uploadFailureKind } from '../lib/upload-plan.js';
 import { imageSize, resizeToJpeg, fileToBase64 } from '../lib/image-resize.js';
-import { withRetry } from '../lib/api.js';
+import { withRetry, newReqId } from '../lib/api.js';
 
 const STATUS = { wait: '대기', uploading: '올리는 중…', done: '완료 ✓', fail: '실패', skip: '건너뜀' };
 
@@ -16,7 +16,9 @@ export function render(root, cfg, ctx) {
   if (!ctx.phase.uploadOpen) {
     put(root,
       secTitle('Your photos', '결혼식 사진 올리기'),
-      h('p', { class: 'upload__closed', 'data-reveal': '' }, '결혼식 당일부터 사진을 올려주세요 📸\n하객분들의 시선으로 담은 저희 모습이 궁금해요!'));
+      h('p', { class: 'upload__closed', 'data-reveal': '' }, ctx.phase.uploadClosed
+        ? '사진 올리기가 마감되었어요.\n보내주신 사진들 소중히 간직할게요. 고맙습니다!'
+        : '결혼식 당일부터 사진을 올려주세요 📸\n하객분들의 시선으로 담은 저희 모습이 궁금해요!'));
     return;
   }
 
@@ -54,15 +56,27 @@ export function render(root, cfg, ctx) {
     pickBtn.disabled = busy;
   }
 
-  async function sendOne(it, uploader) {
+  /** 사진 읽기·줄이기. 이 기기에서 열 수 없는 사진(RAW, 손상, 메모리 부족)은 여기서 실패 */
+  async function prepare(it, uploader) {
     const size = await imageSize(it.file);
     const target = resizeTarget(size.width, size.height, it.file.size);
     const blob = target ? await resizeToJpeg(it.file, target, 0.9) : it.file;
     const ext = target ? 'jpg' : extOf(it.file);
-    const mimeType = target ? 'image/jpeg' : (it.file.type || 'image/jpeg');
-    const data = await fileToBase64(blob);
-    const filename = it.filename || (it.filename = uploadFilename(uploader, new Date(), ++seq, ext));
-    await withRetry(() => ctx.api.post('upload', { uploader, filename, mimeType, data }));
+    it.filename = it.filename || uploadFilename(uploader, new Date(), ++seq, ext);
+    it.reqId = it.reqId || newReqId(); // 다시 보내도 드라이브에는 한 번만 저장
+    return { mimeType: target ? 'image/jpeg' : (it.file.type || 'image/jpeg'), data: await fileToBase64(blob) };
+  }
+
+  async function sendOne(it, uploader) {
+    let prepared;
+    try {
+      prepared = await prepare(it, uploader);
+    } catch (e) {
+      throw Object.assign(new Error('unreadable'), { code: 'unreadable' });
+    }
+    // 예식 직후 몰릴 때를 대비해 간격을 넉넉히 (2s, 4s, 8s, 16s)
+    await withRetry(() => ctx.api.post('upload', { uploader, filename: it.filename, reqId: it.reqId, ...prepared }),
+      { retries: 4, baseDelayMs: 2000 });
   }
 
   const guard = (e) => { e.preventDefault(); e.returnValue = ''; };
@@ -85,8 +99,9 @@ export function render(root, cfg, ctx) {
         it.status = 'done';
         done++;
       } catch (e) {
-        it.status = 'fail';
-        it.note = e && e.code === 'invalid' ? '이 사진은 올릴 수 없어요' : '네트워크가 불안정해요';
+        const retry = uploadFailureKind(e) === 'retry';
+        it.status = retry ? 'fail' : 'skip';
+        it.note = retry ? '네트워크가 불안정해요' : '이 사진은 올릴 수 없어요';
       }
       draw();
     }
@@ -94,7 +109,8 @@ export function render(root, cfg, ctx) {
     window.removeEventListener('beforeunload', guard);
     draw();
     const failed = items.filter((it) => it.status === 'fail').length;
-    ctx.toast(failed ? `${failed}장을 올리지 못했어요. 다시 시도해 주세요` : `${done}장 올려주셔서 고마워요! 💐`);
+    ctx.toast(failed ? `${failed}장을 올리지 못했어요. 다시 시도해 주세요`
+      : done ? `${done}장 올려주셔서 고마워요! 💐` : '올릴 수 있는 사진이 없어요');
   }
 
   put(root,

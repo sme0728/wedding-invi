@@ -30,3 +30,12 @@ test('isSupportedImage', () => {
   assert.equal(isSupportedImage({ type: '', name: 'x.jpg' }), 'ok');
   assert.equal(isSupportedImage({ type: 'image/jpeg', name: 'x' }), 'ok');
 });
+
+test('uploadFailureKind: retry only transient API errors', async () => {
+  const { uploadFailureKind } = await import('../js/lib/upload-plan.js');
+  assert.equal(uploadFailureKind({ code: 'network' }), 'retry');
+  assert.equal(uploadFailureKind({ code: 'busy' }), 'retry');
+  assert.equal(uploadFailureKind({ code: 'invalid' }), 'skip');
+  assert.equal(uploadFailureKind(new Error('decode failed')), 'skip');
+  assert.equal(uploadFailureKind(undefined), 'skip');
+});

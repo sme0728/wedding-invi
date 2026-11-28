@@ -1,6 +1,6 @@
 import { h } from '../ui/dom.js';
 import { field, choiceGroup, numberSelect, honeypot, lockButton } from '../ui/form.js';
-import { withRetry } from '../lib/api.js';
+import { withRetry, newReqId } from '../lib/api.js';
 
 function buildForm(cfg, ctx, close) {
   const err = h('p', { class: 'form-error', role: 'alert' });
@@ -29,6 +29,7 @@ function buildForm(cfg, ctx, close) {
     submit);
 
   let sending = false;
+  const reqId = newReqId(); // 이 신청서를 다시 보내도 한 번만 저장
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (sending) return;
@@ -37,7 +38,7 @@ function buildForm(cfg, ctx, close) {
       name: String(f.get('name') || '').trim(), side: f.get('side'), attend: f.get('attend'),
       count: Number(f.get('count')), meal: f.get('meal'), bus: f.get('bus'),
       busCount: f.get('bus') === 'yes' ? Number(f.get('busCount')) : 0,
-      message: String(f.get('message') || '').trim(), website: f.get('website') || ''
+      message: String(f.get('message') || '').trim(), website: f.get('website') || '', reqId
     };
     const missing = !payload.name ? '이름을 적어 주세요'
       : !payload.side ? '신랑측/신부측을 골라 주세요'
