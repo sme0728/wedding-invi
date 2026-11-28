@@ -1,0 +1,20 @@
+[
+  {
+    "full": "images/gallery/01.jpg",
+    "thumb": "images/gallery/thumb/01.jpg",
+    "w": 1067,
+    "h": 1600
+  },
+  {
+    "full": "images/gallery/02.jpg",
+    "thumb": "images/gallery/thumb/02.jpg",
+    "w": 1600,
+    "h": 1068
+  },
+  {
+    "full": "images/gallery/03.jpg",
+    "thumb": "images/gallery/thumb/03.jpg",
+    "w": 1067,
+    "h": 1600
+  }
+]
