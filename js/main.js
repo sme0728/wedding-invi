@@ -1,0 +1,62 @@
+// 청첩장 진입점: 공통 ctx를 만들고 섹션을 순서대로 그립니다.
+import { getPhase } from './lib/phase.js';
+import { detectEnv } from './lib/env.js';
+import { toast } from './ui/toast.js';
+import { copyText } from './ui/clipboard.js';
+import { openModal } from './ui/modal.js';
+import { observeReveal } from './ui/reveal.js';
+import * as cover from './sections/cover.js';
+import * as greeting from './sections/greeting.js';
+import * as story from './sections/story.js';
+import * as nav from './sections/nav.js';
+
+const cfg = window.WEDDING;
+const params = new URLSearchParams(location.search);
+
+// 개발용: ?now=2027-05-29T10:00:00%2B09:00 으로 날짜를 바꿔 확인할 수 있습니다.
+const nowParam = params.get('now');
+const now = nowParam && !isNaN(new Date(nowParam)) ? new Date(nowParam) : new Date();
+
+const unavailable = () => Promise.reject(Object.assign(new Error('unavailable'), { name: 'ApiUnavailableError' }));
+
+const ctx = {
+  now,
+  params,
+  phase: getPhase(now, cfg, { previewUpload: params.get('preview') === 'upload' }),
+  env: detectEnv(navigator.userAgent, navigator.maxTouchPoints || 0),
+  api: { available: false, get: unavailable, post: unavailable },
+  toast,
+  copy: copyText,
+  openModal
+};
+if (params.has('debug')) window.__ctx = ctx;
+
+const SECTIONS = [
+  ['cover', cover],
+  ['greeting', greeting],
+  ['story', story]
+];
+
+for (const [id, mod] of SECTIONS) {
+  const el = document.getElementById(id);
+  if (!el) continue;
+  try {
+    mod.render(el, cfg, ctx);
+  } catch (err) {
+    console.error(`[${id}]`, err);
+    el.hidden = true;
+  }
+}
+
+// 결혼식 이후에는 "사진 올리기"를 커버 바로 아래로 올립니다.
+const upload = document.getElementById('upload');
+if (ctx.phase.afterWedding && upload && !upload.hidden && upload.childElementCount) {
+  document.getElementById('nav').after(upload);
+}
+
+for (const el of document.querySelectorAll('main > section')) {
+  if (!el.childElementCount) el.hidden = true;
+}
+
+try { nav.render(document.getElementById('nav'), cfg, ctx); } catch (err) { console.error('[nav]', err); }
+observeReveal(document);

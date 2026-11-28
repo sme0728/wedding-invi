@@ -1,0 +1,11 @@
+/* ① 포레스트 필름 — 웨딩 사진의 숲 초록·아이보리·브라운 (Task 13에서 완성) */
+:root {
+  --bg: #f8f5ee;
+  --bg-alt: #ebe6da;
+  --text: #2e2b25;
+  --text-muted: #77705f;
+  --accent: #4d6645;
+  --accent-contrast: #fdfbf6;
+  --line: #e2dccd;
+  --card: #fffdf8;
+}
