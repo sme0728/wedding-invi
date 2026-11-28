@@ -27,7 +27,7 @@ body { background: #D3C8B3; }
 .cover__eyebrow { color: var(--text-muted); font-style: normal; }
 .cover__names { justify-content: flex-start; gap: 8px; font-size: 27px; font-weight: 600; }
 .cover__amp { color: var(--accent); }
-.cover__date, .cover__venue { text-align: left; letter-spacing: .04em; }
+.cover__date, .cover__venue, .cover__route { text-align: left; letter-spacing: .04em; }
 .cover__scroll { display: none; }
 .sec { padding-top: 66px; padding-bottom: 66px; text-align: left; }
 .sec + .sec { border-top: 1px dashed var(--line); }

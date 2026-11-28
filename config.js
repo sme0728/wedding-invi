@@ -26,6 +26,8 @@ window.WEDDING = {
   // mapImage: 지도 캡처 이미지 경로 (예: 'images/map.jpg')
   venue: {
     name: '대전 메리비아포레 웨딩홀',
+    // 커버·초대글에 식장 이름 아래로 보이는 동선 한 줄 (비우면 표시 안 함)
+    route: '5층 로비 ‧ 6층 예식홀',
     hall: '',
     address: '대전 서구 둔산중로134번길 13',
     tel: '',

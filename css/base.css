@@ -110,6 +110,8 @@ a { color: inherit; }
 .cover__amp { font-family: var(--font-accent); font-size: 22px; opacity: .85; }
 .cover__date { margin: 14px 0 0; font-size: 14px; letter-spacing: .14em; }
 .cover__venue { margin: 2px 0 0; font-size: 14px; opacity: .9; }
+.cover__route { margin: 4px 0 0; font-size: 12px; letter-spacing: .04em; opacity: .8; }
+.venue-route { font-size: 13px; }
 .cover__scroll { position: absolute; left: 50%; bottom: 22px; width: 1px; height: 28px; background: rgba(255,255,255,.4); overflow: hidden; }
 .cover__scroll span { position: absolute; left: 0; top: -100%; width: 1px; height: 100%; background: #fff; animation: scrollcue 2s ease-in-out infinite; }
 @keyframes scrollcue { to { top: 100%; } }

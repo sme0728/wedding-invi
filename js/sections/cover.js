@@ -22,6 +22,7 @@ export function render(root, cfg) {
         h('span', { class: 'cover__amp', 'aria-label': '그리고' }, '&'),
         h('span', null, cfg.bride.name)),
       h('p', { class: 'cover__date' }, coverDateText(cfg.date)),
-      h('p', { class: 'cover__venue' }, `${cfg.venue.name}${cfg.venue.hall ? ' ' + cfg.venue.hall : ''}`)),
+      h('p', { class: 'cover__venue' }, `${cfg.venue.name}${cfg.venue.hall ? ' ' + cfg.venue.hall : ''}`),
+      cfg.venue.route ? h('p', { class: 'cover__route' }, cfg.venue.route) : null),
     h('div', { class: 'cover__scroll', 'aria-hidden': 'true' }, h('span')));
 }

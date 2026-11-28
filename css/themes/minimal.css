@@ -25,11 +25,11 @@ body { background: var(--bg-alt); letter-spacing: -0.01em; }
 .cover__photo img { position: absolute; inset: 0; }
 .cover__photo::after { display: none; }
 .cover__text { position: static; display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 4px 18px; padding: 28px var(--gutter) 48px; text-align: left; }
-.cover__big { display: block; grid-row: 1 / span 4; margin: 0; font-size: 64px; font-weight: 200; line-height: .9; letter-spacing: -0.04em; color: var(--point); }
+.cover__big { display: block; grid-row: 1 / span 5; margin: 0; font-size: 64px; font-weight: 200; line-height: .9; letter-spacing: -0.04em; color: var(--point); }
 .cover__eyebrow { margin: 0; font-style: normal; font-size: 12px; color: var(--text-muted); }
 .cover__names { justify-content: flex-start; gap: 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
 .cover__amp { font-size: 16px; font-weight: 300; color: var(--text-muted); }
-.cover__date, .cover__venue { margin: 0; font-size: 13px; letter-spacing: 0; color: var(--text-muted); }
+.cover__date, .cover__venue, .cover__route { margin: 0; font-size: 13px; letter-spacing: 0; color: var(--text-muted); }
 .cover__scroll { display: none; }
 
 /* 섹션: 왼쪽 정렬 */
