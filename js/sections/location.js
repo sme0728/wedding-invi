@@ -44,7 +44,10 @@ export function render(root, cfg, ctx) {
         ? h('p', { class: 'venue__addr muted' }, '주소는 곧 올려드릴게요')
         : h('p', { class: 'venue__addr' }, v.address,
           h('button', { type: 'button', class: 'btn btn--sm venue__copy', onclick: () => copyWithToast(ctx, v.address, '주소가 복사되었어요') }, '복사')),
-      isBlank(v.tel) ? null : h('a', { class: 'venue__tel', href: `tel:${v.tel.replace(/[^0-9+]/g, '')}` }, `☎ ${v.tel}`)),
+      isBlank(v.tel) ? null : h('a', { class: 'venue__tel', href: `tel:${v.tel.replace(/[^0-9+]/g, '')}` }, `☎ ${v.tel}`),
+      Array.isArray(v.floors) && v.floors.length
+        ? h('dl', { class: 'venue__floors' }, v.floors.map(([floor, desc]) => [h('dt', null, floor), h('dd', null, desc)]))
+        : null),
     isBlank(v.mapImage) ? null : h('div', { class: 'venue__map', 'data-reveal': '' },
       h('img', { src: v.mapImage, alt: `${place} 위치 지도`, loading: 'lazy' })),
     mapButtons(cfg, ctx),
