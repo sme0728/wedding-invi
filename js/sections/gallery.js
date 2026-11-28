@@ -1,38 +1,15 @@
 import { h, secTitle } from '../ui/dom.js';
+import { openPhotoViewer } from '../ui/photo-viewer.js';
 
-const PSWP_JS = 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js';
-const PSWP_CSS = 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css';
 const FIRST = 9;
-
-let pswpModule;
-function loadViewer() {
-  if (!pswpModule) {
-    document.head.appendChild(h('link', { rel: 'stylesheet', href: PSWP_CSS }));
-    pswpModule = import(PSWP_JS).then((m) => m.default);
-  }
-  return pswpModule;
-}
 
 function hide(root) {
   root.hidden = true;
   document.querySelector('.nav__chip[href="#gallery"]')?.remove();
 }
 
-async function open(items, index) {
-  try {
-    const PhotoSwipe = await loadViewer();
-    const pswp = new PhotoSwipe({
-      dataSource: items.map((it, i) => ({ src: it.full, width: it.w, height: it.h, alt: `웨딩 사진 ${i + 1}` })),
-      index,
-      bgOpacity: 0.94,
-      showHideAnimationType: 'fade',
-      closeTitle: '닫기', arrowPrevTitle: '이전 사진', arrowNextTitle: '다음 사진', zoomTitle: '확대', errorMsg: '사진을 불러오지 못했어요'
-    });
-    pswp.init();
-  } catch (e) {
-    // 뷰어를 못 불러오면 원본 사진을 새 창으로
-    window.open(items[index].full, '_blank', 'noopener');
-  }
+function open(items, index) {
+  openPhotoViewer(items.map((it, i) => ({ src: it.full, width: it.w, height: it.h, alt: `웨딩 사진 ${i + 1}` })), index);
 }
 
 export function render(root) {

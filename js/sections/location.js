@@ -2,6 +2,7 @@ import { h, put, secTitle, isBlank } from '../ui/dom.js';
 import { copyWithToast } from '../ui/clipboard.js';
 import { openAppOrFallback } from '../ui/app-link.js';
 import { onLongPress } from '../ui/long-press.js';
+import { openPhotoViewer } from '../ui/photo-viewer.js';
 import { naverRoute, kakaoRoute, tmapRoute, googleCalendarUrl, externalIfKakao } from '../lib/links.js';
 
 const SOON = '자세한 안내는 곧 올려드릴게요.';
@@ -18,6 +19,32 @@ function mapButtons(cfg, ctx) {
       type: 'button', class: 'btn map-btn',
       onclick: () => openAppOrFallback(tmap.app, ctx.env.ios ? tmap.ios : tmap.android)
     }, icon('is-tmap'), '티맵'));
+}
+
+/** 약도: 누르면 크게 보기(확대 가능) + 경로 범례(images/map-routes.json) */
+function routeMap(v, place) {
+  const size = { width: 987, height: 630 };
+  const legend = h('ol', { class: 'route-legend' });
+  const open = () => openPhotoViewer([{ src: v.mapImage, ...size, alt: `${place} 오시는 길 약도` }]);
+  const fig = h('figure', { class: 'venue__map' },
+    h('button', { type: 'button', class: 'venue__map-btn', onclick: open, 'aria-label': '약도 크게 보기' },
+      h('img', { src: v.mapImage, alt: `${place} 오시는 길 약도`, loading: 'lazy', width: size.width, height: size.height }),
+      h('span', { class: 'venue__map-zoom', 'aria-hidden': 'true' }, '눌러서 크게 보기')),
+    legend);
+  if (!isBlank(v.mapRoutes)) {
+    fetch(v.mapRoutes).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((data) => {
+      if (!data || !Array.isArray(data.routes)) return legend.remove();
+      size.width = data.width || size.width;
+      size.height = data.height || size.height;
+      legend.append(...data.routes.map((r) => h('li', { class: 'route-legend__item' },
+        h('span', { class: 'route-legend__num', style: `background:${r.color}` }, r.id),
+        h('span', { class: 'route-legend__label' }, r.label),
+        isBlank(r.note) ? null : h('span', { class: 'route-legend__note' }, r.note))));
+    });
+  } else {
+    legend.remove();
+  }
+  return fig;
 }
 
 /** 주소: 꾹 누르면(0.5초) 복사 */
@@ -57,8 +84,7 @@ export function render(root, cfg, ctx) {
       Array.isArray(v.floors) && v.floors.length
         ? h('dl', { class: 'venue__floors' }, v.floors.map(([floor, desc]) => [h('dt', null, floor), h('dd', null, desc)]))
         : null),
-    isBlank(v.mapImage) ? null : h('div', { class: 'venue__map', 'data-reveal': '' },
-      h('img', { src: v.mapImage, alt: `${place} 위치 지도`, loading: 'lazy' })),
+    isBlank(v.mapImage) ? null : routeMap(v, place),
     mapButtons(cfg, ctx),
     h('p', { class: 'map-note muted' }, '버튼을 누르면 식장이 도착지로 설정돼요'),
     h('div', { class: 'ways' },

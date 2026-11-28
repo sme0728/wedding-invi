@@ -39,7 +39,9 @@ window.WEDDING = {
     lat: 36.359012,
     lng: 127.387672,
     parking: '',
-    mapImage: ''
+    // 약도 이미지와 경로 범례 (경로 수정: images/map-routes.json → npm run map)
+    mapImage: 'images/map-route.jpg',
+    mapRoutes: 'images/map-routes.json'
   },
 
   // 초대 문구 (줄바꿈 그대로 표시됩니다)
