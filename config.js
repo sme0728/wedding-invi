@@ -23,7 +23,6 @@ window.WEDDING = {
   date: { year: 2027, month: 5, day: 29, hour: 12, minute: 30 },
 
   // 예식 장소. lat/lng(위도/경도)를 넣으면 지도 앱 길찾기가 정확해집니다.
-  // mapImage: 지도 캡처 이미지 경로 (예: 'images/map.jpg')
   venue: {
     name: '대전 메리비아포레 웨딩홀',
     // 커버·초대글에 식장 이름 아래로 보이는 동선 한 줄 (비우면 표시 안 함)
@@ -39,9 +38,14 @@ window.WEDDING = {
     lat: 36.359012,
     lng: 127.387672,
     parking: '',
-    // 약도 이미지와 경로 범례 (경로 수정: images/map-routes.json → npm run map)
-    mapImage: 'images/map-route.jpg',
-    mapRoutes: 'images/map-routes.json'
+    // 약도 이미지 (누르면 크게 보기)
+    mapImage: 'images/map_direction_final.jpg',
+    // 약도 아래 경로 설명: color 는 약도에 그린 선 색과 맞춰 주세요
+    mapLegend: [
+      { label: '지하철 : 대전 1호선 정부청사역 4번 출구', note: '도보 약 10분', color: '#43B045' },
+      { label: '시외버스 : 정부대전청사 시외버스정류장', note: '도보 약 10분', color: '#0707CB' },
+      { label: '고속버스 : 대전청사 고속버스 둔산정류소', note: '도보 약 10분', color: '#900AE5' }
+    ]
   },
 
   // 초대 문구 (줄바꿈 그대로 표시됩니다)

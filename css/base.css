@@ -371,6 +371,6 @@ select.input { appearance: none; -webkit-appearance: none; background-image: lin
 .venue__map-btn img { display: block; width: 100%; height: auto; }
 .venue__map-zoom { position: absolute; right: 8px; bottom: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(20, 20, 20, .72); color: #fff; font-size: 11px; }
 .route-legend { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; text-align: left; }
-.route-legend__item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
-.route-legend__num { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700; }
+.route-legend__item { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; }
+.route-legend__swatch { flex: 0 0 auto; width: 18px; height: 4px; border-radius: 2px; }
 .route-legend__note { margin-left: auto; color: var(--text-muted); font-size: 12px; white-space: nowrap; }

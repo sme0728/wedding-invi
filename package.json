@@ -5,8 +5,7 @@
   "scripts": {
     "test": "node --test \"tests/**/*.test.js\"",
     "images": "node tools/optimize-images.mjs",
-    "ics": "node tools/build-ics.mjs",
-    "map": "node tools/draw-map-route.mjs"
+    "ics": "node tools/build-ics.mjs"
   },
   "devDependencies": {
     "sharp": "^0.35.5"

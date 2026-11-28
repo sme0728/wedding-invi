@@ -21,30 +21,22 @@ function mapButtons(cfg, ctx) {
     }, icon('is-tmap'), '티맵'));
 }
 
-/** 약도: 누르면 크게 보기(확대 가능) + 경로 범례(images/map-routes.json) */
+/** 약도: 누르면 크게 보기(두 손가락 확대) + 경로 설명 */
 function routeMap(v, place) {
-  const size = { width: 987, height: 630 };
-  const legend = h('ol', { class: 'route-legend' });
-  const open = () => openPhotoViewer([{ src: v.mapImage, ...size, alt: `${place} 오시는 길 약도` }]);
-  const fig = h('figure', { class: 'venue__map' },
+  const alt = `${place} 오시는 길 약도`;
+  const img = h('img', { src: v.mapImage, alt, loading: 'lazy', decoding: 'async' });
+  const open = () => openPhotoViewer([{ src: v.mapImage, width: img.naturalWidth || 1600, height: img.naturalHeight || 1000, alt }]);
+  const legend = Array.isArray(v.mapLegend) && v.mapLegend.length
+    ? h('ul', { class: 'route-legend' }, v.mapLegend.map((r) => h('li', { class: 'route-legend__item' },
+        h('span', { class: 'route-legend__swatch', style: `background:${r.color}`, 'aria-hidden': 'true' }),
+        h('span', { class: 'route-legend__label' }, r.label),
+        isBlank(r.note) ? null : h('span', { class: 'route-legend__note' }, r.note))))
+    : null;
+  return h('figure', { class: 'venue__map' },
     h('button', { type: 'button', class: 'venue__map-btn', onclick: open, 'aria-label': '약도 크게 보기' },
-      h('img', { src: v.mapImage, alt: `${place} 오시는 길 약도`, loading: 'lazy', width: size.width, height: size.height }),
+      img,
       h('span', { class: 'venue__map-zoom', 'aria-hidden': 'true' }, '눌러서 크게 보기')),
     legend);
-  if (!isBlank(v.mapRoutes)) {
-    fetch(v.mapRoutes).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((data) => {
-      if (!data || !Array.isArray(data.routes)) return legend.remove();
-      size.width = data.width || size.width;
-      size.height = data.height || size.height;
-      legend.append(...data.routes.map((r) => h('li', { class: 'route-legend__item' },
-        h('span', { class: 'route-legend__num', style: `background:${r.color}` }, r.id),
-        h('span', { class: 'route-legend__label' }, r.label),
-        isBlank(r.note) ? null : h('span', { class: 'route-legend__note' }, r.note))));
-    });
-  } else {
-    legend.remove();
-  }
-  return fig;
 }
 
 /** 주소: 꾹 누르면(0.5초) 복사 */
