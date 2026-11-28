@@ -68,13 +68,13 @@ window.WEDDING = {
 
   // 갤러리 사진은 originals/gallery/ 에 넣고 `npm run images`를 실행하면 자동으로 반영됩니다.
 
-  // 마음 전하실 곳. kakaopay: 카카오페이 송금 링크(선택)
+  // 마음 전하실 곳. kakaopay: 카카오페이 송금 링크 (카카오페이 앱 → 송금 → 송금코드/QR → 링크 복사, 예: 'https://qr.kakaopay.com/xxxx')
   accounts: {
     groom: [
-      { role: '신랑', name: '송완범', bank: '', number: '', kakaopay: '' }
+      { role: '신랑', name: '송완범', bank: '카카오뱅크', number: '3333-14-3287429', kakaopay: '' }
     ],
     bride: [
-      { role: '신부', name: '김성은', bank: '', number: '', kakaopay: '' }
+      { role: '신부', name: '김성은', bank: '카카오뱅크', number: '3333-14-4390768', kakaopay: '' }
     ]
   },
 
