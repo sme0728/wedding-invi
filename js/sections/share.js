@@ -1,5 +1,6 @@
 import { h, put, isBlank } from '../ui/dom.js';
 import { copyWithToast } from '../ui/clipboard.js';
+import { formatKoreanDate } from '../lib/date.js';
 
 const KAKAO_SDK = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
 
@@ -32,7 +33,7 @@ export function render(root, cfg, ctx) {
           const link = { mobileWebUrl: url, webUrl: url };
           Kakao.Share.sendDefault({
             objectType: 'feed',
-            content: { title, description: '2027년 5월 29일 토요일 낮 12시 30분\n대전 메리비아포레', imageUrl: new URL('images/og.jpg', url).href, link },
+            content: { title, description: `${formatKoreanDate(cfg.date)}\n${cfg.venue.name}`, imageUrl: new URL('images/og.jpg', url).href, link },
             buttons: [{ title: '청첩장 보기', link }]
           });
         } catch (e) {

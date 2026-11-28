@@ -47,7 +47,7 @@ export function render(root, cfg, ctx) {
     h('p', { class: 'greeting__text', 'data-reveal': '' }, cfg.greeting),
     h('div', { class: 'parents', 'data-reveal': '' }, parentsLine(cfg.groom), parentsLine(cfg.bride)),
     h('p', { class: 'greeting__when', 'data-reveal': '' }, formatKoreanDate(cfg.date),
-      h('br'), `대전 ${cfg.venue.name}${cfg.venue.hall ? ' ' + cfg.venue.hall : ''}`),
+      h('br'), `${cfg.venue.name}${cfg.venue.hall ? ' ' + cfg.venue.hall : ''}`),
     calendar(cfg.date),
     dday(cfg, ctx));
 }

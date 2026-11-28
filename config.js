@@ -25,7 +25,7 @@ window.WEDDING = {
   // 예식 장소. lat/lng(위도/경도)를 넣으면 지도 앱 길찾기가 정확해집니다.
   // mapImage: 지도 캡처 이미지 경로 (예: 'images/map.jpg')
   venue: {
-    name: '메리비아포레',
+    name: '대전 메리비아포레 웨딩홀',
     hall: '',
     address: '대전 서구 둔산중로134번길 13',
     tel: '',
